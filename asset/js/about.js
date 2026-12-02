@@ -5,11 +5,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Cargar idioma y tema guardados al iniciar
-    const savedLang = localStorage.getItem('fiao_lang') || 'en';
+    const savedLang = (localStorage.getItem('fia_lang') || 'EN').toLowerCase();
     applyCurrentLanguage(savedLang);
 
-    if (localStorage.getItem('fiao_theme') === 'dark') {
-        document.body.classList.add('dark-mode');
+    if (localStorage.getItem('fia_theme') === 'dark') {
+        document.body.classList.add('dark-theme');
     }
     
     setupMobileCardToggle();
@@ -20,22 +20,22 @@ document.addEventListener('DOMContentLoaded', function() {
 window.addEventListener('message', function(e) {
     if (e.data) {
         if (e.data.fiaoLang) {
-            localStorage.setItem('fiao_lang', e.data.fiaoLang);
+            localStorage.setItem('fia_lang', String(e.data.fiaoLang).toUpperCase());
             applyCurrentLanguage(e.data.fiaoLang);
         }
         if (e.data.fiaoTheme) {
-            localStorage.setItem('fiao_theme', e.data.fiaoTheme);
+            localStorage.setItem('fia_theme', e.data.fiaoTheme);
             if (e.data.fiaoTheme === 'dark') {
-                document.body.classList.add('dark-mode');
+                document.body.classList.add('dark-theme');
             } else {
-                document.body.classList.remove('dark-mode');
+                document.body.classList.remove('dark-theme');
             }
         }
     }
 });
 
 function applyCurrentLanguage(lang) {
-    const currentLang = lang || localStorage.getItem('fiao_lang') || 'en';
+    const currentLang = lang || (localStorage.getItem('fia_lang') || 'EN').toLowerCase();
     document.querySelectorAll('[data-en]').forEach(el => {
         if (el.hasAttribute('data-es') && el.hasAttribute('data-en')) {
             el.innerHTML = currentLang === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-en');

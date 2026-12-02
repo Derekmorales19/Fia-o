@@ -65,7 +65,7 @@
                 </div>
                 <div class="card-info">
                     <span class="card-label" data-en="Total Credits Given (Fiados)" data-es="Créditos Otorgados (Fiados)">Total Credits Given (Fiados)</span>
-                    <h2 class="card-value">$480.00</h2>
+                    <h2 class="card-value">B/. 0.00</h2>
                     <span class="card-trend negative" data-en="Active store balance" data-es="Saldo activo en tienda">Active store balance</span>
                 </div>
             </div>
@@ -76,8 +76,8 @@
                 </div>
                 <div class="card-info">
                     <span class="card-label" data-en="Client History & Accounts" data-es="Historial de Clientes">Client History & Accounts</span>
-                    <h2 class="card-value">28</h2>
-                    <span class="card-trend positive" data-en="+4 new clients this week" data-es="+4 clientes nuevos esta semana">+4 new clients this week</span>
+                    <h2 class="card-value">0</h2>
+                    <span class="card-trend positive" data-en="Clients with open balance" data-es="Clientes con saldo pendiente">Clients with open balance</span>
                 </div>
             </div>
 
@@ -87,8 +87,8 @@
                 </div>
                 <div class="card-info">
                     <span class="card-label" data-en="Pending Payments Owed to You" data-es="Pagos que te Deben">Pending Payments Owed to You</span>
-                    <h2 class="card-value">$320.00</h2>
-                    <span class="card-trend neutral" data-en="From 8 active accounts" data-es="De 8 cuentas activas">From 8 active accounts</span>
+                    <h2 class="card-value">B/. 0.00</h2>
+                    <span class="card-trend neutral" data-en="Overdue balances" data-es="Saldos vencidos">Overdue balances</span>
                 </div>
             </div>
         </div>
@@ -97,42 +97,14 @@
         <div class="recent-activity-section">
             <h3 data-en="Recent Store Activities" data-es="Actividades Recientes del Negocio">Recent Store Activities</h3>
             <div class="activity-list">
-                <div class="activity-item">
-                    <div class="activity-icon credit">
-                        <i class="fa-solid fa-arrow-up"></i>
-                    </div>
-                    <div class="activity-details">
-                        <span class="activity-title" data-en="New credit (fiado) registered for Carlos Pérez" data-es="Nuevo crédito (fiado) registrado para Carlos Pérez">New credit (fiado) registered for Carlos Pérez</span>
-                        <span class="activity-time">Today, 11:30 AM</span>
-                    </div>
-                    <span class="activity-amount negative">+$35.00</span>
-                </div>
-
-                <div class="activity-item">
-                    <div class="activity-icon payment">
-                        <i class="fa-solid fa-arrow-down"></i>
-                    </div>
-                    <div class="activity-details">
-                        <span class="activity-title" data-en="Payment received from María Gómez" data-es="Pago recibido de María Gómez">Payment received from María Gómez</span>
-                        <span class="activity-time">Today, 9:15 AM</span>
-                    </div>
-                    <span class="activity-amount positive">-$50.00</span>
-                </div>
-
-                <div class="activity-item">
-                    <div class="activity-icon credit">
-                        <i class="fa-solid fa-arrow-up"></i>
-                    </div>
-                    <div class="activity-details">
-                        <span class="activity-title" data-en="New credit (fiado) registered for Ana Ruiz" data-es="Nuevo crédito (fiado) registrado para Ana Ruiz">New credit (fiado) registered for Ana Ruiz</span>
-                        <span class="activity-time">Yesterday, 5:00 PM</span>
-                    </div>
-                    <span class="activity-amount negative">+$20.00</span>
-                </div>
+                <div class="empty-state" style="padding:24px;text-align:center">Cargando movimientos reales…</div>
             </div>
         </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="asset/js/supabase-config.js"></script>
+    <script src="asset/js/fiao-app.js"></script>
     <script src="asset/js/owner-dashboard.js"></script>
 </body>
 </html>

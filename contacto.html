@@ -62,7 +62,7 @@
                         <i class="fa-solid fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p data-en="Business Owners manage store inventory, customer credit limits, and financial reports. Customers can view their active debts, payments, and linked stores." data-es="Los Dueños de Negocio administran el inventario de la tienda, límites de crédito de clientes y reportes financieros. Los Clientes pueden ver sus deudas activas, pagos y tiendas vinculadas.">Business Owners manage store inventory, customer credit limits, and financial reports. Customers can view their active debts, payments, and linked stores.</p>
+                        <p data-en="Business Owners manage store inventory, customer credit limits, and financial reports. The owner workflow is available in this build. Customer account linking is not enabled until a secure invitation and approval flow is implemented." data-es="Los Dueños de Negocio administran el inventario de la tienda, límites de crédito de clientes y reportes financieros. Los Clientes pueden ver sus deudas activas, pagos y tiendas vinculadas.">Business Owners manage store inventory, customer credit limits, and financial reports. The owner workflow is available in this build. Customer account linking is not enabled until a secure invitation and approval flow is implemented.</p>
                     </div>
                 </div>
 
@@ -82,7 +82,7 @@
                         <i class="fa-solid fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p data-en="Navigate to Clients, select 'View Details' on the customer card, and click 'Edit' to modify their credit limit or auto-blocking rules." data-es="Dirígete a Clients, selecciona 'View Details' en la tarjeta del cliente y haz clic en 'Edit' para modificar su límite de crédito o reglas de bloqueo automático.">Navigate to Clients, select 'View Details' on the customer card, and click 'Edit' to modify their credit limit or auto-blocking rules.</p>
+                        <p data-en="Open Clients and choose Edit on the customer card to update the credit limit or automatic blocking rules." data-es="Abre Clients y selecciona Edit en la tarjeta del cliente para actualizar el límite de crédito o el bloqueo automático.">Open Clients and choose Edit on the customer card to update the credit limit or automatic blocking rules.</p>
                     </div>
                 </div>
 
@@ -102,7 +102,7 @@
                         <i class="fa-solid fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p data-en="Customers can request to link their account using the store business code. Once the owner approves the request, it will appear in their dashboard." data-es="Los clientes pueden solicitar vincular su cuenta usando el código de negocio de la tienda. Una vez que el dueño apruebe la solicitud, aparecerá en su panel.">Customers can request to link their account using the store business code. Once the owner approves the request, it will appear in their dashboard.</p>
+                        <p data-en="Customer-to-business linking is not yet available in this HTML build. Contact support for the current account options; no customer debt is exposed without an approved relationship." data-es="La vinculación entre clientes y negocios todavía no está disponible en esta versión HTML. Contacta a soporte para conocer las opciones de cuenta; no se exponen deudas sin una relación aprobada.">Customer-to-business linking is not yet available in this HTML build. Contact support for the current account options; no customer debt is exposed without an approved relationship.</p>
                     </div>
                 </div>
 
@@ -112,7 +112,7 @@
                         <i class="fa-solid fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p data-en="Go to Products, click '+ Add Product', fill in the name, category, price, stock, and upload or generate an image if desired." data-es="Ve a Products, haz clic en '+ Add Product', completa el nombre, categoría, precio, stock y sube o genera una imagen si lo deseas.">Go to Products, click '+ Add Product', fill in the name, category, price, stock, and upload or generate an image if desired.</p>
+                        <p data-en="Go to Products, click '+ Add Product', fill in the name, category, price, stock, and upload an image if desired." data-es="Ve a Products, haz clic en '+ Add Product', completa el nombre, categoría, precio, stock y sube una imagen si lo deseas.">Go to Products, click '+ Add Product', fill in the name, category, price, stock, and upload an image if desired.</p>
                     </div>
                 </div>
 
@@ -171,7 +171,7 @@
                     </div>
                     <div class="input-group">
                         <label data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
-                        <input type="email" id="suppEmail" placeholder="support@fiao.com" required>
+                        <input type="email" id="suppEmail" placeholder="name@example.com" required>
                     </div>
                     <div class="input-group">
                         <label data-en="Subject" data-es="Asunto">Subject</label>
@@ -189,6 +189,7 @@
                         <textarea id="suppMessage" rows="4" placeholder="Describe your issue or question..." data-en-placeholder="Describe your issue or question..." data-es-placeholder="Describe tu problema o pregunta..." required></textarea>
                     </div>
                     <button type="submit" class="btn-primary-fiao full-width" id="sendSupportBtn" data-en="Send Message" data-es="Enviar Mensaje">Send Message</button>
+                    <p style="font-size:11px;color:var(--subtext);margin-top:10px;">Messages are saved in this Supabase project. The form does not send email automatically.</p>
                 </form>
             </div>
 
@@ -216,13 +217,16 @@
                     <div class="c-icon"><i class="fa-solid fa-headset"></i></div>
                     <div>
                         <span style="font-size: 11px; color: var(--subtext); display: block;" data-en="Additional Channel" data-es="Canal Adicional">Additional Channel</span>
-                        <strong style="font-size: 13px; color: var(--text-dark);">In-App AI Assistant (24/7)</strong>
+                        <strong style="font-size: 13px; color: var(--text-dark);">Support form and FAQ</strong>
                     </div>
                 </div>
             </div>
         </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="asset/js/supabase-config.js"></script>
+    <script src="asset/js/fiao-app.js"></script>
     <script src="asset/js/contacto.js"></script>
 </body>
 </html>

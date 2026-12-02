@@ -1,3 +1,11 @@
+# FIA'O — repaired HTML application
+
+For the existing static HTML application, follow [`INSTRUCCIONES-HTML-SUPABASE.md`](INSTRUCCIONES-HTML-SUPABASE.md). The single database setup is [`supabase/SETUP_COMPLETO.sql`](supabase/SETUP_COMPLETO.sql). The scope and verification limitations are documented in [`INFORME-REPARACION.md`](INFORME-REPARACION.md).
+
+The main interface remains the HTML pages at the project root. `funcionalidad/` is retained as the original React/Vite implementation/reference and is not required to run the HTML site.
+
+---
+
 # FIA´O
 
 ## 1. About the Project

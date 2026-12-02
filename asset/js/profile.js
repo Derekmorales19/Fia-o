@@ -1,147 +1,29 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Cargar datos guardados si existen en localStorage
-    const savedName = localStorage.getItem('fiao_profile_name') || "Luz Concepción";
-    const savedEmail = localStorage.getItem('fiao_profile_email') || "luz.concepcion@fiao-app.com";
-    const savedPhone = localStorage.getItem('fiao_profile_phone') || "+507 6000-0000";
-    const savedStore = localStorage.getItem('fiao_profile_store') || "Minisúper El Ahorro";
-    const savedPhoto = localStorage.getItem('fiao_profile_photo');
-
-    document.getElementById('profFullName').value = savedName;
-    document.getElementById('profEmail').value = savedEmail;
-    document.getElementById('profPhone').value = savedPhone;
-    document.getElementById('profStoreName').value = savedStore;
-
-    document.getElementById('profileDisplayName').textContent = savedName;
-    document.getElementById('profileStoreNameText').textContent = savedStore;
-
-    // Calcular iniciales
-    function updateInitials(name) {
-        const parts = name.trim().split(' ');
-        let initials = parts[0] ? parts[0][0] : 'L';
-        if (parts.length > 1) {
-            initials += parts[1][0];
-        }
-        initials = initials.toUpperCase();
-        document.getElementById('userInitials').textContent = initials;
-        document.getElementById('largeInitials').textContent = initials;
-    }
-    updateInitials(savedName);
-
-    // Manejo de la foto de perfil
-    const profilePhotoInput = document.getElementById('profilePhotoInput');
-    const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
-    const removePhotoBtn = document.getElementById('removePhotoBtn');
-    const profileImagePreview = document.getElementById('profileImagePreview');
-    const largeInitials = document.getElementById('largeInitials');
-    const userInitialsNav = document.getElementById('userInitials');
-
-    function applyPhoto(dataUrl) {
-        if (dataUrl) {
-            profileImagePreview.src = dataUrl;
-            profileImagePreview.style.display = 'block';
-            largeInitials.style.display = 'none';
-
-            // Actualizar también en la barra de navegación superior
-            userInitialsNav.innerHTML = `<img src="${dataUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
-            removePhotoBtn.style.display = 'inline-block';
-        } else {
-            profileImagePreview.src = '';
-            profileImagePreview.style.display = 'none';
-            largeInitials.style.display = 'block';
-            updateInitials(document.getElementById('profFullName').value);
-            removePhotoBtn.style.display = 'none';
-        }
-    }
-
-    if (savedPhoto) {
-        applyPhoto(savedPhoto);
-    }
-
-    uploadPhotoBtn.addEventListener('click', () => {
-        profilePhotoInput.click();
-    });
-
-    profilePhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const base64String = event.target.result;
-                localStorage.setItem('fiao_profile_photo', base64String);
-                applyPhoto(base64String);
-            };
-            reader.readAsDataURL(file);
-        }
-    });
-
-    removePhotoBtn.addEventListener('click', () => {
-        localStorage.removeItem('fiao_profile_photo');
-        applyPhoto(null);
-    });
-
-    // 2. Guardar cambios del perfil
-    const profileUpdateForm = document.getElementById('profileUpdateForm');
-    profileUpdateForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const newName = document.getElementById('profFullName').value.trim();
-        const newEmail = document.getElementById('profEmail').value.trim();
-        const newPhone = document.getElementById('profPhone').value.trim();
-        const newStore = document.getElementById('profStoreName').value.trim();
-
-        localStorage.setItem('fiao_profile_name', newName);
-        localStorage.setItem('fiao_profile_email', newEmail);
-        localStorage.setItem('fiao_profile_phone', newPhone);
-        localStorage.setItem('fiao_profile_store', newStore);
-        localStorage.setItem('fia_user_name', newName);
-
-        document.getElementById('profileDisplayName').textContent = newName;
-        document.getElementById('profileStoreNameText').textContent = newStore;
-        
-        if (!localStorage.getItem('fiao_profile_photo')) {
-            updateInitials(newName);
-        }
-
-        alert('Profile successfully updated!');
-    });
-
-    // 3. Sistema de Traducción y Tema Oscuro
-    const langBtn = document.getElementById('lang-btn');
-    let currentLang = localStorage.getItem('fia_lang') || 'EN';
-
-    function setLanguage(lang) {
-        currentLang = lang;
-        if (langBtn) langBtn.textContent = lang === 'EN' ? 'ES' : 'EN';
-        localStorage.setItem('fia_lang', lang);
-
-        document.querySelectorAll('[data-en]').forEach(el => {
-            const translation = el.getAttribute(`data-${lang.toLowerCase()}`);
-            if (translation) {
-                el.textContent = translation;
-            }
-        });
-    }
-    setLanguage(currentLang);
-
-    if (langBtn) {
-        langBtn.addEventListener('click', () => setLanguage(currentLang === 'EN' ? 'ES' : 'EN'));
-    }
-
-    const themeBtn = document.getElementById('theme-btn');
-    if (localStorage.getItem('fia_theme') === 'dark') {
-        document.body.classList.add('dark-theme');
-    }
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            localStorage.setItem('fia_theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
-        });
-    }
-
-    const profileToggle = document.getElementById('profileToggle');
-    const profileDropdown = document.getElementById('profileDropdown');
-    profileToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileDropdown.classList.toggle('active');
-    });
-    window.addEventListener('click', () => profileDropdown.classList.remove('active'));
-});
+(() => {
+  'use strict';
+  document.addEventListener('DOMContentLoaded', async () => {
+    const A=window.FiaoApp;if(!A)return;const $=id=>document.getElementById(id),val=id=>$ (id)?.value?.trim()||'';
+    let ctx,avatarUrl=null,selectedPhoto=null;
+    function initials(name){const v=A.getInitials(name);$('largeInitials').textContent=v;$('userInitials').textContent=v;}
+    function applyAvatar(url){avatarUrl=url||null;const img=$('profileImagePreview');img.src=avatarUrl||'';img.style.display=avatarUrl?'block':'none';$('largeInitials').style.display=avatarUrl?'none':'block';$('removePhotoBtn').style.display=avatarUrl?'inline-block':'none';if(avatarUrl)$('userInitials').innerHTML=`<img src="${A.esc(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;else initials(val('profFullName')||ctx.profile.full_name||ctx.user.email);}
+    try{
+      ctx=await A.startPrivatePage();if(!ctx)return;
+      const {data:profile,error}=await ctx.sb.from('profiles').select('*').eq('id',ctx.user.id).single();A.fail(error);ctx.profile=profile;
+      const name=profile.full_name||ctx.user.user_metadata?.full_name||'';
+      $('profFullName').value=name;$('profEmail').value=ctx.user.email||'';$('profPhone').value=profile.phone||'';$('profStoreName').value=profile.store_name||'';$('profStoreCode').value=profile.store_code||'No asignado';$('profileDisplayName').textContent=name||'Usuario';$('profileStoreNameText').textContent=profile.store_name||'Negocio sin nombre';
+      applyAvatar(profile.avatar_url);
+      const ledger=await A.loadLedger(ctx.sb, ctx.profile);const counts=document.querySelectorAll('.profile-quick-stats .p-stat-item .p-num');if(counts[0])counts[0].textContent=ledger.clients.filter(c=>!c.archived).length;if(counts[1])counts[1].textContent=ledger.creditRows.filter(c=>c.balance>0).length;
+      $('profileAvatarContainer')?.addEventListener('click',()=>$('profilePhotoInput').click());$('uploadPhotoBtn')?.addEventListener('click',()=>$('profilePhotoInput').click());
+      $('profilePhotoInput')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>5*1024*1024){A.notify('Selecciona una imagen de hasta 5 MB.');e.target.value='';return;}selectedPhoto=f;const url=URL.createObjectURL(f);$('profileImagePreview').src=url;$('profileImagePreview').style.display='block';$('largeInitials').style.display='none';$('removePhotoBtn').style.display='inline-block';});
+      $('removePhotoBtn')?.addEventListener('click',async()=>{try{selectedPhoto=null;applyAvatar(null);await A.setProfile(ctx.sb,ctx.user.id,{avatar_url:null});A.notify('Foto eliminada del perfil.','success')}catch(err){A.showError(err)}});
+      $('profFullName')?.addEventListener('input',()=>{if(!avatarUrl)initials(val('profFullName'))});
+      $('profileUpdateForm')?.addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveProfileBtn');btn.disabled=true;try{
+        const full_name=val('profFullName'),phone=val('profPhone'),store_name=val('profStoreName'),newEmail=val('profEmail').toLowerCase();if(!full_name)throw new Error('El nombre es obligatorio.');if(!newEmail||!/^\S+@\S+\.\S+$/.test(newEmail))throw new Error('Introduce un correo válido.');
+        let newAvatar=avatarUrl;if(selectedPhoto)newAvatar=await A.uploadImage(selectedPhoto,ctx.user.id,'profile');
+        const {error:updateError}=await ctx.sb.from('profiles').update({full_name,phone,store_name,avatar_url:newAvatar}).eq('id',ctx.user.id);A.fail(updateError);
+        const {error:metadataError}=await ctx.sb.auth.updateUser({data:{full_name,store_name,phone}});A.fail(metadataError);
+        let emailNotice='';if(newEmail!==ctx.user.email){const {error:emailError}=await ctx.sb.auth.updateUser({email:newEmail});A.fail(emailError);emailNotice=' Supabase enviará un mensaje de confirmación para el nuevo correo.';}
+        ctx.profile={...ctx.profile,full_name,phone,store_name,avatar_url:newAvatar};selectedPhoto=null;$('profileDisplayName').textContent=full_name;$('profileStoreNameText').textContent=store_name||'Negocio sin nombre';$('profStoreCode').value=ctx.profile.store_code||'No asignado';applyAvatar(newAvatar);A.notify(`Perfil actualizado.${emailNotice}`,'success');
+      }catch(err){A.showError(err)}finally{btn.disabled=false}});
+    }catch(err){A.showError(err)}
+  });
+})();

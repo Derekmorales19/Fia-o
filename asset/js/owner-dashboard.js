@@ -1,99 +1,44 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Desplegable del Círculo de Perfil
-    const profileToggle = document.getElementById('profileToggle');
-    const profileDropdown = document.getElementById('profileDropdown');
+document.addEventListener('DOMContentLoaded', async () => {
+  const F = window.FiaoApp;
+  try {
+    const context = await F.startPrivatePage();
+    if (!context) return;
+    const { sb, profile, chrome } = context;
+    const ledger = await F.loadLedger(sb, profile);
 
-    if (profileToggle && profileDropdown) {
-        profileToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            profileDropdown.classList.toggle('active');
-        });
+    const cards = document.querySelectorAll('.financial-grid .financial-card .card-value');
+    const issued = ledger.creditRows.reduce((sum, row) => sum + F.cents(row.amount), 0) / 100;
+    const activeClients = ledger.clients.filter(c => !c.archived).length;
+    if (cards[0]) cards[0].textContent = F.money(issued);
+    if (cards[1]) cards[1].textContent = String(activeClients);
+    if (cards[2]) cards[2].textContent = F.money(ledger.totalDebt);
 
-        window.addEventListener('click', () => {
-            if (profileDropdown.classList.contains('active')) {
-                profileDropdown.classList.remove('active');
-            }
-        });
+    const labels = document.querySelectorAll('.financial-grid .financial-card .card-trend');
+    if (labels[0]) labels[0].textContent = 'Total histórico de fiados';
+    if (labels[1]) labels[1].textContent = `${ledger.clients.filter(c => c.currentDebt > 0).length} clientes con saldo`;
+    if (labels[2]) labels[2].textContent = `${F.money(ledger.overdueDebt)} vencidos`;
+
+    const welcome = document.getElementById('welcomeHeading');
+    if (welcome) {
+      const lang = (localStorage.getItem('fia_lang') || 'EN').toUpperCase();
+      welcome.innerHTML = `${lang === 'ES' ? '¡Bienvenido de nuevo' : 'Welcome back'}, <span id="userNamePlaceholder">${F.esc(chrome.name)}</span>!`;
     }
 
-    // 2. Saludo Inteligente y Generación de Iniciales Automáticas para el Owner
-    const userNamePlaceholder = document.getElementById('userNamePlaceholder');
-    const welcomeHeading = document.getElementById('welcomeHeading');
-    const userInitialsSpan = document.getElementById('userInitials');
-    
-    const savedUserName = localStorage.getItem('fia_user_name') || 'Owner';
-    const isNewUser = localStorage.getItem('fia_is_new_user') === 'true';
-
-    if (userNamePlaceholder) {
-        userNamePlaceholder.textContent = savedUserName;
+    const clientMap = new Map(ledger.clients.map(c => [c.id, c.name]));
+    const activityList = document.querySelector('.recent-activity-section .activity-list');
+    if (activityList) {
+      const recent = [...ledger.entries].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 8);
+      activityList.innerHTML = recent.length ? recent.map(entry => {
+        const isPayment = entry.kind === 'pago';
+        return `<div class="activity-item">
+          <div class="activity-icon ${isPayment ? 'payment' : 'credit'}"><i class="fa-solid ${isPayment ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
+          <div class="activity-details"><span class="activity-title">${F.esc(clientMap.get(entry.client_id) || 'Cliente')} — ${isPayment ? 'Pago recibido' : 'Fiado registrado'}</span>
+          <span class="activity-time">${F.esc(F.dateLabel(entry.created_at))}</span></div>
+          <span class="activity-amount ${isPayment ? 'positive' : 'negative'}">${isPayment ? '−' : '+'}${F.money(entry.amount)}</span>
+        </div>`;
+      }).join('') : '<div class="empty-state" style="padding:24px;text-align:center">Todavía no hay movimientos.</div>';
     }
-
-    // Generar iniciales automáticas
-    if (userInitialsSpan) {
-        const nameParts = savedUserName.trim().split(/\s+/);
-        let initials = '';
-        if (nameParts.length >= 2) {
-            initials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
-        } else if (nameParts.length === 1 && nameParts[0].length > 0) {
-            initials = nameParts[0].substring(0, 2).toUpperCase();
-        } else {
-            initials = 'OW';
-        }
-        userInitialsSpan.textContent = initials;
-    }
-
-    function updateWelcomeGreeting(lang) {
-        if (!welcomeHeading) return;
-        if (lang === 'ES') {
-            const prefix = isNewUser ? '¡Bienvenida' : '¡Bienvenido de nuevo';
-            welcomeHeading.innerHTML = `${prefix}, <span id="userNamePlaceholder">${savedUserName}</span>!`;
-        } else {
-            const prefix = isNewUser ? 'Welcome' : 'Welcome back';
-            welcomeHeading.innerHTML = `${prefix}, <span id="userNamePlaceholder">${savedUserName}</span>!`;
-        }
-    }
-
-    // 3. Sistema de Traducción (EN / ES)
-    const langBtn = document.getElementById('lang-btn');
-    let currentLang = localStorage.getItem('fia_lang') || 'EN';
-
-    function setLanguage(lang) {
-        currentLang = lang;
-        if (langBtn) langBtn.textContent = lang === 'EN' ? 'ES' : 'EN';
-        localStorage.setItem('fia_lang', lang);
-
-        document.querySelectorAll('[data-en]').forEach(el => {
-            const translation = el.getAttribute(`data-${lang.toLowerCase()}`);
-            if (translation) {
-                el.textContent = translation;
-            }
-        });
-
-        updateWelcomeGreeting(lang);
-    }
-
-    setLanguage(currentLang);
-
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            const nextLang = currentLang === 'EN' ? 'ES' : 'EN';
-            setLanguage(nextLang);
-        });
-    }
-
-    // 4. Sistema de Tema (Claro / Oscuro Armónico)
-    const themeBtn = document.getElementById('theme-btn');
-    const currentTheme = localStorage.getItem('fia_theme') || 'light';
-
-    if (currentTheme === 'dark') {
-        document.body.classList.add('dark-theme');
-    }
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            localStorage.setItem('fia_theme', isDark ? 'dark' : 'light');
-        });
-    }
+  } catch (error) {
+    F.showError(error);
+  }
 });

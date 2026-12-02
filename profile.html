@@ -37,7 +37,7 @@
                         <a href="profile.html" class="dropdown-item active">
                             <i class="fa-regular fa-user"></i> <span data-en="My Profile" data-es="Mi Perfil">My Profile</span>
                         </a>
-                        <a href="settings.html" class="dropdown-item">
+                        <a href="profile.html" class="dropdown-item">
                             <i class="fa-solid fa-gear"></i> <span data-en="Settings" data-es="Ajustes">Settings</span>
                         </a>
                         <div class="dropdown-divider"></div>
@@ -65,7 +65,7 @@
             <!-- Tarjeta de Identidad y Avatar con Carga de Foto -->
             <div class="card-container profile-card-center">
                 <div class="profile-avatar-large" id="profileAvatarContainer">
-                    <span id="largeInitials">LC</span>
+                    <span id="largeInitials">—</span>
                     <img id="profileImagePreview" src="" alt="Profile Photo" style="display: none;">
                 </div>
 
@@ -76,17 +76,17 @@
                 </button>
                 <button type="button" class="remove-photo-btn" id="removePhotoBtn" style="display: none;" data-en="Remove Photo" data-es="Eliminar Foto">Eliminar Foto</button>
 
-                <h2 id="profileDisplayName" style="margin-top: 10px;">Luz Concepción</h2>
+                <h2 id="profileDisplayName" style="margin-top: 10px;">Usuario</h2>
                 <p class="profile-role-badge" data-en="Business Owner" data-es="Dueño de Negocio">Business Owner</p>
-                <p class="profile-store-name"><i class="fa-solid fa-store"></i> <span id="profileStoreNameText">Minisúper El Ahorro</span></p>
+                <p class="profile-store-name"><i class="fa-solid fa-store"></i> <span id="profileStoreNameText">Negocio sin nombre</span></p>
 
                 <div class="profile-quick-stats">
                     <div class="p-stat-item">
-                        <span class="p-num">124</span>
+                        <span class="p-num">0</span>
                         <span class="p-lbl" data-en="Clients" data-es="Clientes">Clients</span>
                     </div>
                     <div class="p-stat-item">
-                        <span class="p-num">45</span>
+                        <span class="p-num">0</span>
                         <span class="p-lbl" data-en="Active Credits" data-es="Créditos Activos">Active Credits</span>
                     </div>
                 </div>
@@ -100,27 +100,27 @@
                 <form id="profileUpdateForm">
                     <div class="input-group">
                         <label data-en="Full Name" data-es="Nombre Completo">Full Name</label>
-                        <input type="text" id="profFullName" value="Luz Concepción" required>
+                        <input type="text" id="profFullName" value="" required>
                     </div>
 
                     <div class="input-group">
                         <label data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
-                        <input type="email" id="profEmail" value="luz.concepcion@fiao-app.com" required>
+                        <input type="email" id="profEmail" value="" required>
                     </div>
 
                     <div class="input-group">
                         <label data-en="Phone Number" data-es="Número de Teléfono">Phone Number</label>
-                        <input type="tel" id="profPhone" value="+507 6000-0000">
+                        <input type="tel" id="profPhone" value="">
                     </div>
 
                     <div class="input-group">
                         <label data-en="Business / Store Name" data-es="Nombre del Negocio / Tienda">Business / Store Name</label>
-                        <input type="text" id="profStoreName" value="Minisúper El Ahorro">
+                        <input type="text" id="profStoreName" value="">
                     </div>
 
                     <div class="input-group">
                         <label data-en="Business Code (ID)" data-es="Código de Negocio (ID)">Business Code (ID)</label>
-                        <input type="text" id="profStoreCode" value="FIAO-8821" readonly style="background: rgba(0,0,0,0.03); cursor: not-allowed;">
+                        <input type="text" id="profStoreCode" value="No asignado" readonly style="background: rgba(0,0,0,0.03); cursor: not-allowed;">
                     </div>
 
                     <button type="submit" class="btn-primary-fiao full-width" id="saveProfileBtn" data-en="Save Changes" data-es="Guardar Cambios">Save Changes</button>
@@ -154,6 +154,9 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="asset/js/supabase-config.js"></script>
+    <script src="asset/js/fiao-app.js"></script>
     <script src="asset/js/profile.js"></script>
 </body>
 </html>

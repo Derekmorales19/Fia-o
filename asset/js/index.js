@@ -12,8 +12,8 @@ const carouselData = [
     },
     {
         image: "asset/img/slide3.png",
-        en: "Transparent statements and direct digital payment gateways for all your customers.",
-        es: "Estados de cuenta transparentes y pasarelas de pago digital directas para todos tus clientes."
+        en: "Keep customer credit balances and payment history organized in one place.",
+        es: "Mantén organizados los saldos de crédito y el historial de pagos de tus clientes."
     }
 ];
 
@@ -22,13 +22,13 @@ let slideInterval;
 
 document.addEventListener('DOMContentLoaded', function() {
 
-    if (!localStorage.getItem('fiao_lang')) {
-        localStorage.setItem('fiao_lang', 'en');
+    if (!localStorage.getItem('fia_lang')) {
+        localStorage.setItem('fia_lang', 'EN');
     }
 
     initCarousel();
 
-    const currentLang = localStorage.getItem('fiao_lang') || 'en';
+    const currentLang = (localStorage.getItem('fia_lang') || 'EN').toLowerCase();
     applyTranslation(currentLang);
 
 });
@@ -48,7 +48,7 @@ function showSlide(index) {
 
     currentSlideIndex = (index + carouselData.length) % carouselData.length;
 
-    const currentLang = localStorage.getItem('fiao_lang') || 'en';
+    const currentLang = (localStorage.getItem('fia_lang') || 'EN').toLowerCase();
 
     imageEl.style.opacity = '0.3';
 

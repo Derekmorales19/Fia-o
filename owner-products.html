@@ -37,7 +37,7 @@
                         <a href="profile.html" class="dropdown-item">
                             <i class="fa-regular fa-user"></i> <span data-en="My Profile" data-es="Mi Perfil">My Profile</span>
                         </a>
-                        <a href="settings.html" class="dropdown-item">
+                        <a href="profile.html" class="dropdown-item">
                             <i class="fa-solid fa-gear"></i> <span data-en="Settings" data-es="Ajustes">Settings</span>
                         </a>
                         <div class="dropdown-divider"></div>
@@ -213,7 +213,7 @@
                         <div class="form-row">
                             <div class="input-group">
                                 <label data-en="Quantity" data-es="Cantidad">Quantity</label>
-                                <input type="number" id="saleQty" min="1" value="1">
+                                <input type="number" id="saleQty" min="0.01" step="0.01" value="1">
                             </div>
                             <div class="input-group" style="display: flex; align-items: flex-end;">
                                 <button type="button" class="btn-primary-fiao full-width" id="addTocartInvBtn" data-en="Add to Cart" data-es="Agregar al Carrito">Add to Cart</button>
@@ -230,7 +230,7 @@
                         <div class="form-row">
                             <div class="input-group">
                                 <label data-en="Quantity" data-es="Cantidad">Quantity</label>
-                                <input type="number" id="manualProdQty" min="1" value="1">
+                                <input type="number" id="manualProdQty" min="0.01" step="0.01" value="1">
                             </div>
                             <div class="input-group">
                                 <label data-en="Unit Price (B/.)" data-es="Precio Unitario (B/.)">Unit Price (B/.)</label>
@@ -372,7 +372,7 @@
                     </div>
                     <div class="input-group">
                         <label data-en="Initial Stock" data-es="Stock Inicial">Initial Stock</label>
-                        <input type="number" id="prodStock" min="0" value="10" required>
+                        <input type="number" id="prodStock" min="0" step="0.01" value="10" required>
                     </div>
                 </div>
 
@@ -391,7 +391,7 @@
                     </div>
                     <div class="input-group">
                         <label data-en="Min Stock Alert" data-es="Alerta Stock Mínimo">Min Stock Alert</label>
-                        <input type="number" id="prodMinStock" min="0" value="3" required>
+                        <input type="number" id="prodMinStock" min="0" step="0.01" value="3" required>
                     </div>
                 </div>
 
@@ -413,6 +413,9 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="asset/js/supabase-config.js"></script>
+    <script src="asset/js/fiao-app.js"></script>
     <script src="asset/js/owner-products.js"></script>
 </body>
 </html>
