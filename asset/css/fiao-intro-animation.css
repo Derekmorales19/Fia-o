@@ -1,0 +1,44 @@
+
+/* Intro automática FIA'O: overlay de apertura, sin dependencias externas. */
+.fiao-intro-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-inline: 2.5rem;
+  pointer-events: none;
+  background: transparent;
+  animation: fiao-intro-remove 0s 1.62s forwards;
+}
+.fiao-intro-animation__logo {
+  width: 100%;
+  max-width: 42rem;
+  transform-origin: 84.1% 53.6%;
+  will-change: transform;
+  animation: fiao-intro-zoom 1.6s cubic-bezier(.22,1,.36,1) forwards;
+}
+.fiao-intro-animation__svg { display:block; width:100%; height:auto; overflow:visible; }
+.fiao-intro-animation__hole {
+  animation: fiao-intro-hole .25s ease-out forwards;
+}
+.fiao-intro-animation__label {
+  position:absolute;
+  bottom:28%;
+  margin:0;
+  color:#f1f1f1;
+  font-family:inherit;
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  animation:fiao-intro-label .25s ease-out forwards;
+}
+@keyframes fiao-intro-zoom { to { transform:scale(26); } }
+@keyframes fiao-intro-hole { to { opacity:0; } }
+@keyframes fiao-intro-label { to { opacity:0; } }
+@keyframes fiao-intro-remove { to { visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .fiao-intro-animation { display:none !important; }
+}
