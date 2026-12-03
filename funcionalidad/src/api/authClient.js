@@ -209,17 +209,11 @@ export const base44 = {
       assertReady();
       if (!OAUTH_PROVIDERS.has(provider)) throw new Error("Este método de inicio de sesión no está disponible.");
 
-      // Android: Google usa Credential Manager y entrega el ID token directamente a Supabase.
-      // Los demás proveedores conservan el flujo OAuth actual.
-      if (IS_NATIVE && provider === "google") {
-        const { loginWithGoogleNative } = await import("@/native/googleAuth");
-        await loginWithGoogleNative(returnTo);
-        return;
-      }
-
       if (IS_NATIVE) {
-        // Android: los demás proveedores OAuth se abren en el navegador del sistema.
-        // Supabase devuelve a la app por NATIVE_REDIRECT (lo recibe src/native/native.js).
+        // Android: todos los proveedores OAuth, incluido Google, usan el flujo alojado
+        // por Supabase en el navegador del sistema. Así las credenciales se gestionan
+        // en Supabase y no se incrusta un Client Secret ni un segundo Client ID en el APK.
+        // El retorno por NATIVE_REDIRECT se procesa en src/native/native.js.
         const nativeOptions = { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true };
         if (provider === "azure") nativeOptions.scopes = "email";
         const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
@@ -227,6 +221,7 @@ export const base44 = {
           options: nativeOptions,
         });
         fail(oauthError);
+        if (!data?.url) throw new Error("Supabase no generó la URL de autenticación.");
         const { Browser } = await import("@capacitor/browser");
         await Browser.open({ url: data.url });
         return;

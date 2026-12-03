@@ -140,9 +140,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.querySelector('.google-signin-btn')?.addEventListener('click', async () => {
     try {
+      // El retorno se fija en el panel privado y normaliza localhost a 127.0.0.1
+      // cuando se prueba con Live Server en el puerto 5500.
+      const redirectUrl = new URL('owner-dashboard.html', window.location.href);
+      if (redirectUrl.port === '5500' && ['localhost', '127.0.0.1'].includes(redirectUrl.hostname)) {
+        redirectUrl.hostname = '127.0.0.1';
+      }
       const { error } = await F.client().auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: `${location.origin}${location.pathname.replace(/login\.html$/, 'owner-dashboard.html')}` }
+        options: { redirectTo: redirectUrl.href }
       });
       F.fail(error);
     } catch (error) {

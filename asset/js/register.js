@@ -53,11 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
     button.textContent = 'Creando cuenta…';
     try {
       const sb = F.client();
+      const emailRedirect = new URL('owner-dashboard.html', window.location.href);
+      if (emailRedirect.port === '5500' && ['localhost', '127.0.0.1'].includes(emailRedirect.hostname)) {
+        emailRedirect.hostname = '127.0.0.1';
+      }
       const { data, error } = await sb.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: `${location.origin}${location.pathname.replace(/register\.html$/, 'owner-dashboard.html')}`,
+          emailRedirectTo: emailRedirect.href,
           data: { full_name: fullName, store_name: storeName, phone, account_type: 'owner' }
         }
       });

@@ -1,7 +1,7 @@
-/* CONFIGURACIÓN DE FIA'O PARA EL SITIO HTML.
-   Pega aquí únicamente las credenciales públicas del proyecto Supabase nuevo.
-   No coloques una service_role, secret key ni credenciales de servidor. */
+/* Configuración pública de FIA'O.
+   Solo incluye Project URL y Publishable Key. Nunca añadas service_role, secret keys
+   ni el Client Secret de Google en el navegador. */
 window.FIAO_SUPABASE_CONFIG = {
-  url: '', // Supabase Project URL: https://TU-PROYECTO.supabase.co
-  publishableKey: '' // Publishable key (sb_publishable_...) o anon public key heredada
+  url: 'https://evysqyhsqrajomnqfdow.supabase.co',
+  publishableKey: 'sb_publishable_4adLvXsMiKzGorq15R8NXg_d78R9HTs'
 };

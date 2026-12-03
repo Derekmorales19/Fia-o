@@ -6,20 +6,11 @@ Esta versión conserva las páginas HTML y sus JavaScript clásicos. No se ejecu
 
 Descomprime el ZIP y abre la carpeta raíz `Fia-o-main/` (la que contiene `index.html`, `login.html`, `asset/` y `supabase/`). No abras `funcionalidad/` para utilizar la aplicación HTML.
 
-## 2. Colocar las credenciales públicas
+## 2. Credenciales públicas ya colocadas
 
-Edita `asset/js/supabase-config.js` y completa únicamente estos dos valores:
+`asset/js/supabase-config.js` ya contiene el Project URL y la Publishable Key pública del proyecto FIA'O facilitados por el propietario. En `funcionalidad/.env.local` están los mismos valores para ejecutar y compilar la versión React/Android.
 
-```js
-window.FIAO_SUPABASE_CONFIG = {
-  url: 'https://TU-PROJECT-REF.supabase.co',
-  publishableKey: 'sb_publishable_TU_CLAVE_PUBLICA'
-};
-```
-
-- `url`: Project URL que aparece en Supabase, en la configuración/API del proyecto.
-- `publishableKey`: Publishable key pública del proyecto (`sb_publishable_...`). También es compatible con la clave pública heredada `anon` si el proyecto todavía la muestra; en ese caso se pega en el mismo campo `publishableKey`.
-- **Nunca pegues `service_role`, `secret`, una contraseña de base de datos ni otra clave privada en este archivo.** El archivo se entrega sin credenciales.
+Ambos archivos contienen únicamente credenciales públicas de cliente. No introduzcas `service_role`, claves `secret`, contraseña de base de datos ni el Client Secret de Google en el código.
 
 ## 3. Crear las tablas y funciones
 
@@ -36,15 +27,19 @@ Ese archivo incorpora el esquema de `funcionalidad/supabase/schema.sql`, las tre
 
 En **Authentication → URL Configuration**:
 
-- Para pruebas locales, establece `Site URL` en `http://localhost:8080`.
-- Añade `http://localhost:8080/**` a `Redirect URLs`.
+- Para pruebas locales de la versión HTML, establece `Site URL` en `http://localhost:8080`.
+- Añade `http://localhost:8080/**` a `Redirect URLs`. Si usas Live Server en el puerto 5500, añade también `http://127.0.0.1:5500/**` y `http://localhost:5500/**`.
+- Para React en desarrollo, añade la URL local exacta que utilices, por ejemplo `http://localhost:5173/**`.
+- Para Android, añade `com.fiao.panama://auth` a `Redirect URLs`.
 - Para producción, agrega también el dominio HTTPS real de la aplicación, por ejemplo `https://tu-dominio.example` y `https://tu-dominio.example/**`; cambia `Site URL` al dominio principal de producción.
 
 En **Authentication → Providers**:
 
 - Habilita **Email**.
 - La aplicación espera que la cuenta confirme el correo antes de iniciar sesión. Configura el envío de correo/SMTP del proyecto para que los mensajes de confirmación y recuperación lleguen correctamente.
-- El botón de Google solo funcionará si habilitas el proveedor Google y completas sus credenciales OAuth. Usa como callback la URL que Supabase muestra en la configuración de ese proveedor y añade el dominio de la aplicación a los orígenes/redirects autorizados en Google.
+- En Google Cloud, el URI de redirección autorizado del cliente OAuth Web debe ser exactamente `https://evysqyhsqrajomnqfdow.supabase.co/auth/v1/callback`.
+- En Supabase → Authentication → Sign In / Providers → Google, habilita el proveedor y guarda allí el Google Client ID y Client Secret. El Client Secret permanece en Supabase; nunca lo copies a estos archivos.
+- La versión Android usa el flujo OAuth alojado por Supabase en el navegador del sistema y vuelve por `com.fiao.panama://auth`; no necesita incrustar el Client Secret ni un Google Client ID adicional en el APK.
 
 ## 5. Ejecutar la aplicación
 
