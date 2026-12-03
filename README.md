@@ -114,3 +114,8 @@ Our objective is to reduce errors, optimize business management, and transform t
 ## 6. Project Vision
 
 FIA´O aims to become a digital ally for Panama's mini-markets, replacing traditional credit notebooks with a modern, accessible, and reliable management system.
+
+
+## Publicación en GitHub Pages
+
+Consulta [`PUBLICAR-GITHUB-PAGES.md`](PUBLICAR-GITHUB-PAGES.md). El workflow `.github/workflows/pages.yml` publica la versión HTML de la raíz mediante GitHub Actions.
