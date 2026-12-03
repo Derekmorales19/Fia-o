@@ -16,7 +16,7 @@
   /* El centro de la O es un hueco real: deja ver la página que está debajo. */
   -webkit-mask-image: radial-gradient(circle at var(--fiao-hole-x, 50%) var(--fiao-hole-y, 50%), transparent 0, transparent var(--fiao-hole-radius, 42px), #000 calc(var(--fiao-hole-radius, 42px) + 1px));
   mask-image: radial-gradient(circle at var(--fiao-hole-x, 50%) var(--fiao-hole-y, 50%), transparent 0, transparent var(--fiao-hole-radius, 42px), #000 calc(var(--fiao-hole-radius, 42px) + 1px));
-  animation: fiao-intro-screen-exit .6s ease-in 8.05s forwards;
+  animation: fiao-intro-screen-exit .4s ease-in 2.5s forwards;
 }
 
 .fiao-intro-animation__logo {
@@ -25,7 +25,7 @@
   /* Centro geométrico de la O en el viewBox 599 × 181. */
   transform-origin: 84.22% 53.59%;
   will-change: transform;
-  animation: fiao-intro-logo-zoom 3.55s cubic-bezier(.65, 0, .35, 1) 5s forwards;
+  animation: fiao-intro-logo-zoom 1.4s cubic-bezier(.65, 0, .35, 1) 1.2s forwards;
 }
 
 .fiao-intro-animation__svg {
@@ -50,7 +50,7 @@
   letter-spacing: .22em;
   text-transform: uppercase;
   opacity: .9;
-  animation: fiao-intro-label-exit .8s ease-in 5s forwards;
+  animation: fiao-intro-label-exit .5s ease-in 1.2s forwards;
 }
 
 @keyframes fiao-intro-hole-open {
@@ -66,8 +66,8 @@
 }
 
 .fiao-intro-animation {
-  animation: fiao-intro-screen-exit .6s ease-in 8.05s forwards,
-             fiao-intro-aperture 3.55s cubic-bezier(.65, 0, .35, 1) 5s forwards;
+  animation: fiao-intro-screen-exit .4s ease-in 2.5s forwards,
+             fiao-intro-aperture 1.4s cubic-bezier(.65, 0, .35, 1) 1.2s forwards;
 }
 
 @keyframes fiao-intro-aperture {
@@ -92,7 +92,7 @@
 
 /* La portada acompaña el movimiento: entra despacio mientras se abre la O. */
 body.page-home > main {
-  animation: fiao-page-enter 1.8s cubic-bezier(.22, 1, .36, 1) 5.1s both;
+  animation: fiao-page-enter 1s cubic-bezier(.22, 1, .36, 1) 1.3s both;
 }
 
 @keyframes fiao-page-enter {
@@ -104,3 +104,6 @@ body.page-home > main {
   .fiao-intro-animation { display: none !important; }
   body.page-home > main { animation: none !important; }
 }
+
+/* Intro ya vista en esta pestaña: la portada aparece sin esperar. */
+.fiao-intro-skip body.page-home > main { animation: none; }

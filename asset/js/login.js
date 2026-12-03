@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     event.preventDefault();
     const button = forgotForm.querySelector('[type="submit"]');
     const email = document.getElementById('reset-email').value.trim().toLowerCase();
-    if (!email) return message('Escribe el correo asociado a tu cuenta.');
+    if (!email) return message('Enter the email linked to your account.');
     try {
       setBusy(button, true, 'Enviando…');
       const sb = F.client();
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       F.fail(error);
       F.closeModal('forgot-modal');
       forgotForm.reset();
-      message('Supabase envió el enlace de recuperación. Revisa tu correo.', 'success');
+      message('A recovery link has been sent. Check your email.', 'success');
     } catch (error) {
       F.showError(error);
     } finally {
@@ -65,19 +65,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   recoveryForm.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:rgba(0,0,0,.55); align-items:center; justify-content:center; padding:20px;';
   recoveryForm.innerHTML = `
     <div style="max-width:420px;width:100%;background:var(--card-bg,#fff);padding:24px;border-radius:16px;">
-      <h2>Crear nueva contraseña</h2>
-      <label for="fiao-new-password">Nueva contraseña</label>
+      <h2>Create a new password</h2>
+      <label for="fiao-new-password">New password</label>
       <input id="fiao-new-password" type="password" minlength="8" required autocomplete="new-password" style="width:100%;margin:8px 0 14px;">
-      <label for="fiao-confirm-password">Confirmar contraseña</label>
+      <label for="fiao-confirm-password">Confirm password</label>
       <input id="fiao-confirm-password" type="password" minlength="8" required autocomplete="new-password" style="width:100%;margin:8px 0 14px;">
-      <button type="submit" class="sign-in-submit-btn">Guardar contraseña</button>
+      <button type="submit" class="sign-in-submit-btn">Save password</button>
     </div>`;
   document.body.appendChild(recoveryForm);
   recoveryForm.addEventListener('submit', async event => {
     event.preventDefault();
     const password = document.getElementById('fiao-new-password').value;
     const confirmation = document.getElementById('fiao-confirm-password').value;
-    if (password.length < 8 || password !== confirmation) return message('La contraseña debe tener al menos 8 caracteres y ambas deben coincidir.');
+    if (password.length < 8 || password !== confirmation) return message('The password must be at least 8 characters long and both must match.');
     const button = recoveryForm.querySelector('button');
     try {
       setBusy(button, true, 'Guardando…');
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       F.fail(error);
       await F.client().auth.signOut();
       recoveryForm.style.display = 'none';
-      message('Contraseña actualizada. Inicia sesión con tu nueva contraseña.', 'success');
+      message('Password updated. Sign in with your new password.', 'success');
     } catch (error) {
       F.showError(error);
     } finally {
@@ -119,14 +119,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       const sb = F.client();
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       F.fail(error);
-      if (!data?.user) throw new Error('Supabase no devolvió una sesión válida.');
+      if (!data?.user) throw new Error('Supabase did not return a valid session.');
       if (!data.user.email_confirmed_at) {
         await sb.auth.signOut();
-        throw new Error('Confirma tu correo electrónico antes de iniciar sesión.');
+        throw new Error('Confirm your email address before signing in.');
       }
       const { data: profile, error: profileError } = await sb.from('profiles').select('id').eq('id', data.user.id).maybeSingle();
       F.fail(profileError);
-      if (!profile) throw new Error('No se encontró el perfil del negocio. Contacta al administrador.');
+      if (!profile) throw new Error('Business profile not found. Contact the administrator.');
       const params = new URLSearchParams(location.search);
       const next = params.get('next');
       const allowed = new Set(['owner-dashboard.html', 'owner-clients.html', 'owner-products.html', 'owner-credits.html', 'owner-reports.html', 'profile.html', 'customer-dashboard.html']);
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       F.fail(error);
     } catch (error) {
-      F.showError(new Error(`Inicio con Google no disponible: ${error.message}. Comprueba que Google OAuth esté habilitado en Supabase.`));
+      F.showError(new Error(`Google sign-in unavailable: ${error.message}. Check that Google OAuth is enabled in Supabase.`));
     }
   });
 });

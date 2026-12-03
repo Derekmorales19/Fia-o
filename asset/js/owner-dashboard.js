@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (cards[2]) cards[2].textContent = F.money(ledger.totalDebt);
 
     const labels = document.querySelectorAll('.financial-grid .financial-card .card-trend');
-    if (labels[0]) labels[0].textContent = 'Total histórico de fiados';
-    if (labels[1]) labels[1].textContent = `${ledger.clients.filter(c => c.currentDebt > 0).length} clientes con saldo`;
+    if (labels[0]) labels[0].textContent = 'All-time credit total';
+    if (labels[1]) labels[1].textContent = `${ledger.clients.filter(c => c.currentDebt > 0).length} clients with a balance`;
     if (labels[2]) labels[2].textContent = `${F.money(ledger.overdueDebt)} vencidos`;
 
     const welcome = document.getElementById('welcomeHeading');
@@ -32,11 +32,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isPayment = entry.kind === 'pago';
         return `<div class="activity-item">
           <div class="activity-icon ${isPayment ? 'payment' : 'credit'}"><i class="fa-solid ${isPayment ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
-          <div class="activity-details"><span class="activity-title">${F.esc(clientMap.get(entry.client_id) || 'Cliente')} — ${isPayment ? 'Pago recibido' : 'Fiado registrado'}</span>
+          <div class="activity-details"><span class="activity-title">${F.esc(clientMap.get(entry.client_id) || 'Client')} — ${isPayment ? 'Payment received' : 'Credit recorded'}</span>
           <span class="activity-time">${F.esc(F.dateLabel(entry.created_at))}</span></div>
           <span class="activity-amount ${isPayment ? 'positive' : 'negative'}">${isPayment ? '−' : '+'}${F.money(entry.amount)}</span>
         </div>`;
-      }).join('') : '<div class="empty-state" style="padding:24px;text-align:center">Todavía no hay movimientos.</div>';
+      }).join('') : '<div class="empty-state" style="padding:24px;text-align:center">No activity yet.</div>';
     }
   } catch (error) {
     F.showError(error);

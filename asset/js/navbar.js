@@ -1,40 +1,79 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const navbarContainer = document.getElementById('navbar');
-    if (!navbarContainer) return;
+// Menú único de FIA'O. Cada página pone, al inicio del <body>:
+//   <div id="navbar"></div>
+//   <script src="asset/js/navbar.js"></script>
+// Se dibuja en cuanto carga este archivo, así los scripts de la página (fiao-app.js) ya encuentran
+// profileToggle, userInitials y logoutBtn.
+(() => {
+    const container = document.getElementById('navbar');
+    if (!container) return;
 
-    // Detecta el archivo HTML actual
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const page = window.location.pathname.split('/').pop() || 'index.html';
 
-    // Si estamos en index.html baja a #about-section; si estamos en otra vista, va al index en esa sección
-    const aboutHref = currentPage === 'index.html' ? '#about-section' : 'index.html#about-section';
+    // Sin cambio de tema: el sitio se usa siempre en claro. Se borra la preferencia vieja
+    // antes de que los scripts de la página la lean.
+    localStorage.removeItem('fia_theme');
+    // Todo el sitio va en inglés: se fija el idioma antes de que las páginas traduzcan sus textos.
+    localStorage.setItem('fia_lang', 'EN');
+    const PRIVATE_PAGES = ['owner-dashboard.html', 'owner-credits.html', 'owner-clients.html', 'owner-products.html',
+        'owner-reports.html', 'profile.html', 'customer-dashboard.html'];
+    const isPrivate = PRIVATE_PAGES.includes(page);
 
-    navbarContainer.innerHTML = `
-        <header class="navbar main-top-nav">
-            <a href="index.html" class="logo">FIA<span class="yellow-text">'O</span></a>
+    const LINKS = [
+        ['index.html', 'Home', 'Inicio'],
+        ['about.html', 'About Us', 'Nosotros'],
+        ['owner-dashboard.html', 'Dashboard', 'Panel'],
+        ['owner-credits.html', 'Credits', 'Créditos'],
+        ['owner-clients.html', 'Clients', 'Clientes'],
+        ['owner-products.html', 'Products', 'Productos'],
+        ['owner-reports.html', 'Reports', 'Reportes'],
+        ['contacto.html', 'Support', 'Soporte'],
+    ];
 
-            <nav class="nav-links">
-                <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
-                <a href="${aboutHref}" data-en="About Us" data-es="Nosotros">About Us</a>
-                <a href="owner-credits.html" data-en="Credit" data-es="Créditos">Credit</a>
-                <a href="owner-products.html" data-en="Products" data-es="Productos">Products</a>
-                <a href="owner-clients.html" data-en="Clients" data-es="Clientes">Clients</a>
-                <a href="owner-reports.html" data-en="Reports" data-es="Reportes">Reports</a>
-                <a href="contacto.html" data-en="Contact" data-es="Contacto">Contact</a>
-            </nav>
+    const links = LINKS.map(([href, en, es]) =>
+        `<a href="${href}" class="nav-link${href === page ? ' active' : ''}" data-en="${en}" data-es="${es}">${en}</a>`
+    ).join('');
 
-            <div class="nav-actions">
-                <button type="button" id="langToggle" class="nav-btn-icon"><span id="langLabel">ES</span></button>
-                <button type="button" id="themeToggle" class="nav-btn-icon">Theme</button>
-                <div id="userNavArea"></div>
+    const account = isPrivate ? `
+                <div class="profile-menu-container">
+                    <button type="button" class="profile-avatar-btn" id="profileToggle" aria-label="Account menu / Menú de cuenta">
+                        <span id="userInitials">US</span>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fa-regular fa-user" aria-hidden="true"></i> <span data-en="Profile & Settings" data-es="Perfil y Ajustes">Profile & Settings</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-item logout" id="logoutBtn">
+                            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> <span data-en="Sign Out" data-es="Cerrar Sesión">Sign Out</span>
+                        </a>
+                    </div>
+                </div>` : `
+                <a href="login.html" class="action-pill-btn nav-login-btn" data-en="Sign In" data-es="Iniciar sesión">Sign In</a>`;
+
+    container.innerHTML = `
+    <header class="navbar-container">
+        <div class="navbar-content">
+            <a href="index.html" class="nav-logo">FIA<span>'</span>O</a>
+            <nav class="nav-menu">${links}</nav>
+            <div class="nav-right-actions">
+${account}
             </div>
-        </header>
-    `;
+        </div>
+    </header>`;
 
-    // Marca con la clase "active" el enlace que corresponde a la página abierta
-    document.querySelectorAll('.nav-links a').forEach((link) => {
-        const href = link.getAttribute('href');
-        if (href === currentPage) {
-            link.classList.add('active');
-        }
+    // Páginas sin fiao-app.js (index, about, legales): textos en inglés y menú de perfil se manejan aquí.
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.FiaoApp) return; // fiao-app.js ya lo hace (initPreferences / initUserChrome)
+
+        document.querySelectorAll('[data-en]').forEach((el) => {
+            el.innerHTML = el.getAttribute('data-en');
+        });
+
+        const dropdown = document.getElementById('profileDropdown');
+        document.getElementById('profileToggle')?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+        window.addEventListener('click', () => dropdown?.classList.remove('active'));
     });
-});
+})();

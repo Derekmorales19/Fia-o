@@ -2093,15 +2093,6 @@ body.page-contact .channel-info-box { display: flex; align-items: center; gap: 1
 body.page-contact.dark-theme .channel-info-box { background: rgba(255,255,255,0.02); }
 body.page-contact .channel-info-box .c-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(185,28,28,0.1); color: var(--primary-red); display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
-/* Footer */
-body.page-contact .fiao-footer { background-color: var(--card-bg); border-top: 1px solid var(--gray-border); padding: 40px 20px 20px 20px; margin-top: 50px; position: relative; z-index: 10; }
-body.page-contact .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
-@media (max-width: 768px) { body.page-contact .footer-content { grid-template-columns: 1fr; } }
-body.page-contact .footer-brand p { font-size: 12px; color: var(--subtext); margin-top: 10px; max-width: 300px; }
-body.page-contact .footer-links h4 { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
-body.page-contact .footer-links a { display: block; font-size: 12px; color: var(--subtext); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
-body.page-contact .footer-links a:hover { color: var(--primary-red); }
-body.page-contact .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--gray-border); padding-top: 20px; text-align: center; font-size: 11px; color: var(--subtext); }
 
 /* Widget Chat IA */
 body.page-contact .ai-chat-widget-container { position: fixed; bottom: 25px; right: 25px; z-index: 9999; }
@@ -5104,21 +5095,12 @@ body.page-profile .btn-secondary-fiao:hover { opacity: 0.9; }
 
 body.page-profile .full-width { width: 100%; margin-top: 5px; }
 
-/* Footer */
-body.page-profile .fiao-footer { background-color: var(--card-bg); border-top: 1px solid var(--gray-border); padding: 40px 20px 20px 20px; margin-top: 50px; position: relative; z-index: 10; }
-body.page-profile .footer-content { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
-@media (max-width: 768px) { body.page-profile .footer-content { grid-template-columns: 1fr; } }
-body.page-profile .footer-brand p { font-size: 12px; color: var(--subtext); margin-top: 10px; max-width: 300px; }
-body.page-profile .footer-links h4 { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
-body.page-profile .footer-links a { display: block; font-size: 12px; color: var(--subtext); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
-body.page-profile .footer-links a:hover { color: var(--primary-red); }
-body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top: 1px solid var(--gray-border); padding-top: 20px; text-align: center; font-size: 11px; color: var(--subtext); }
 
 /* ==========================
    FIA'O FOOTER
 ========================== */
 
-.main-footer {
+#footer .main-footer {
     width: 100%;
     background: #ffffff;
     border-top: 1px solid #eeeeee;
@@ -5129,7 +5111,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 /* Main container */
 
-.footer-container {
+#footer .footer-container {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
@@ -5140,7 +5122,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 /* Brand */
 
-.footer-logo {
+#footer .footer-logo {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -5152,7 +5134,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 /* FIA'O IMAGE LOGO */
 
-.logo-icon {
+#footer .logo-icon {
     width: 45px;
     height: 45px;
     object-fit: contain;
@@ -5160,7 +5142,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
     border-radius: 9px;
 }
 
-.footer-brand p {
+#footer .footer-brand p {
     max-width: 300px;
     margin-top: 18px;
     color: #64748b;
@@ -5170,37 +5152,37 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 /* Footer columns */
 
-.footer-column h3 {
+#footer .footer-column h3 {
     color: #172337;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 20px;
 }
 
-.footer-column ul {
+#footer .footer-column ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.footer-column li {
+#footer .footer-column li {
     margin-bottom: 13px;
 }
 
-.footer-column a {
+#footer .footer-column a {
     text-decoration: none;
     color: #64748b;
     font-size: 14px;
     transition: color 0.2s ease;
 }
 
-.footer-column a:hover {
+#footer .footer-column a:hover {
     color: #b98716;
 }
 
 /* Footer bottom */
 
-.footer-bottom {
+#footer .footer-bottom {
     max-width: 1200px;
     margin: 0 auto;
     border-top: 1px solid #e5e7eb;
@@ -5211,7 +5193,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
     gap: 20px;
 }
 
-.footer-bottom p {
+#footer .footer-bottom p {
     color: #64748b;
     font-size: 13px;
     margin: 0;
@@ -5219,19 +5201,19 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 /* Social icons */
 
-.footer-socials {
+#footer .footer-socials {
     display: flex;
     align-items: center;
     gap: 18px;
 }
 
-.footer-socials a {
+#footer .footer-socials a {
     color: #64748b;
     font-size: 17px;
     transition: all 0.2s ease;
 }
 
-.footer-socials a:hover {
+#footer .footer-socials a:hover {
     color: #b98716;
     transform: translateY(-3px);
 }
@@ -5239,7 +5221,7 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
-    .footer-container {
+    #footer .footer-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 40px;
     }
@@ -5249,26 +5231,97 @@ body.page-profile .footer-bottom { max-width: 1000px; margin: 0 auto; border-top
 
 @media (max-width: 550px) {
 
-    .main-footer {
+    #footer .main-footer {
         padding: 40px 6% 20px;
     }
 
-    .footer-container {
+    #footer .footer-container {
         grid-template-columns: 1fr 1fr;
         gap: 35px 20px;
     }
 
-    .footer-brand {
+    #footer .footer-brand {
         grid-column: span 2;
     }
 
-    .footer-brand p {
+    #footer .footer-brand p {
         max-width: 100%;
     }
 
-    .footer-bottom {
+    #footer .footer-bottom {
         flex-direction: column;
         text-align: center;
         gap: 15px;
     }
 }
+
+/* Menú único (asset/js/navbar.js) y pie único (asset/js/footer.js).
+   Van con #navbar / #footer delante para ganarle a las reglas de cada página (por ejemplo
+   "body.page-about * { margin:0; padding:0 }"), así se ven idénticos en todas las páginas. */
+#navbar .navbar-container { width: 100%; padding: 16px 24px; position: relative; z-index: 100; }
+/* Base común: mismo tamaño, márgenes y fuente en todas las páginas. */
+#footer .main-footer { position: relative; z-index: 10; }
+#navbar *, #footer * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+#navbar .navbar-content {
+    background-color: var(--primary-red, #B91C1C); display: flex; justify-content: space-between; gap: 12px;
+    align-items: center; padding: 10px 24px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+#navbar .nav-logo { color: var(--white, #FFFFFF); font-size: 22px; font-weight: 800; letter-spacing: 0.5px; text-decoration: none; }
+#navbar .nav-logo span { color: var(--golden-yellow, #FFBF32); }
+#navbar .nav-menu { display: flex; gap: 4px; align-items: center; }
+#navbar .nav-link {
+    color: var(--white, #FFFFFF); text-decoration: none; font-size: 13px; font-weight: 500;
+    padding: 8px 14px; border-radius: 20px; transition: background 0.2s; white-space: nowrap;
+}
+#navbar .nav-link:hover, #navbar .nav-link.active { background-color: rgba(255, 255, 255, 0.2); }
+#navbar .nav-right-actions { display: flex; gap: 10px; align-items: center; }
+#navbar .action-pill-btn {
+    background-color: rgba(255, 255, 255, 0.25); color: var(--white, #FFFFFF); border: none; text-decoration: none;
+    padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+#navbar .action-pill-btn:hover { background-color: var(--white, #FFFFFF); color: var(--primary-red, #B91C1C); }
+#navbar .profile-menu-container { position: relative; }
+#navbar .profile-avatar-btn {
+    width: 38px; height: 38px; padding: 0; border-radius: 50%; background-color: var(--golden-yellow, #FFBF32);
+    color: var(--dark-brown, #482D1F); font-weight: 800; font-size: 14px; cursor: pointer;
+    border: 2px solid var(--white, #FFFFFF); display: flex; align-items: center; justify-content: center;
+}
+#navbar .profile-dropdown {
+    position: absolute; right: 0; top: 50px; background-color: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--gray-border, #E5E7EB); border-radius: 14px; width: 180px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); display: none; flex-direction: column; padding: 8px 0; z-index: 1000;
+}
+#navbar .profile-dropdown.active { display: flex; }
+#navbar .dropdown-item {
+    padding: 10px 16px; color: var(--text-dark, #2B2B2B); text-decoration: none; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+}
+#navbar .dropdown-item:hover { background-color: rgba(185,28,28,0.08); color: var(--primary-red, #B91C1C); }
+#navbar .dropdown-item.logout { color: var(--primary-red, #B91C1C); }
+#navbar .dropdown-divider { height: 1px; background-color: var(--gray-border, #E5E7EB); margin: 4px 0; }
+@media (max-width: 1100px) {
+    #navbar .navbar-content { flex-wrap: wrap; border-radius: 24px; }
+    #navbar .nav-menu { order: 3; width: 100%; overflow-x: auto; }
+}
+
+/* Iconos: las reglas "body.page-* *" cambian la fuente de TODOS los elementos y borraban
+   los iconos de Font Awesome. Esto les devuelve su fuente en todas las páginas. */
+body .fa-solid, body .fas { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; }
+body .fa-regular, body .far { font-family: "Font Awesome 6 Free" !important; font-weight: 400 !important; }
+body .fa-brands, body .fab { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; }
+
+/* Navegación fluida: fundido suave al pasar de una página a otra (Chrome/Edge; otros navegadores la ignoran). */
+@view-transition { navigation: auto; }
+/* El menú es idéntico en todas las páginas: se queda quieto durante el cambio. */
+.navbar-container { view-transition-name: fiao-navbar; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+.legal-accept { font-size: 12px; line-height: 1.5; color: #6B635B; text-align: center; margin: 4px 0 14px; }
+.legal-accept a { color: #B91C1C; font-weight: 700; }
+
+/* La mancha decorativa con bottom:-50px alargaba la página y dejaba una franja crema debajo del footer. */
+body .bg-shape-bottom { bottom: 0 !important; }

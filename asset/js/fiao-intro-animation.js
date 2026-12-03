@@ -1,9 +1,12 @@
 /* Apertura cinematográfica de FIA'O para la portada HTML.
-   Conserva 5 segundos la marca y luego hace zoom hacia el hueco de la O. */
+   Conserva 1.2 segundos la marca y luego hace zoom hacia el hueco de la O. */
 (() => {
   'use strict';
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (document.getElementById('fiaoIntroAnimation')) return;
+  // Solo la primera vez por pestaña: al volver a Inicio desde el menú no se repite.
+  if (sessionStorage.getItem('fiao_intro_seen')) { document.documentElement.classList.add('fiao-intro-skip'); return; }
+  sessionStorage.setItem('fiao_intro_seen', '1');
 
   const overlay = document.createElement('div');
   overlay.id = 'fiaoIntroAnimation';
@@ -36,10 +39,10 @@
   setAperture();
   window.addEventListener('resize', setAperture, { passive: true });
 
-  // 5 s de presentación + 3.55 s de zoom + 0.6 s de fundido.
+  // 1.2 s de presentación + 1.4 s de zoom + 0.4 s de fundido (termina a los 2.9 s).
   // El pequeño margen evita retirar el overlay antes de acabar el CSS.
   window.setTimeout(() => {
     window.removeEventListener('resize', setAperture);
     overlay.remove();
-  }, 8750);
+  }, 3000);
 })();

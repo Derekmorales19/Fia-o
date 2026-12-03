@@ -17,7 +17,7 @@
       throw new Error("Configura Supabase Project URL y Publishable Key en asset/js/supabase-config.js antes de usar FIA'O.");
     }
     if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-      throw new Error('No se pudo cargar la biblioteca de Supabase. Comprueba tu conexión a Internet y vuelve a cargar la página.');
+      throw new Error('Could not load the Supabase library. Check your Internet connection and reload the page.');
     }
     if (!supabaseClient) {
       supabaseClient = window.supabase.createClient(
@@ -162,7 +162,7 @@
   }
 
   function initUserChrome(user, profile) {
-    const name = profile.full_name || user.user_metadata?.full_name || user.email || 'Usuario';
+    const name = profile.full_name || user.user_metadata?.full_name || user.email || 'User';
     const store = profile.store_name || '';
     const initials = getInitials(name);
     const avatar = document.getElementById('userInitials');
@@ -255,7 +255,7 @@
   }
 
   function showError(error, fallback) {
-    const message = error?.message || fallback || 'Ocurrió un error inesperado.';
+    const message = error?.message || fallback || 'An unexpected error occurred.';
     window.alert(message);
   }
 

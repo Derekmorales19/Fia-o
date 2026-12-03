@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   typeOwner?.addEventListener('click', selectOwner);
   typeCustomer?.addEventListener('click', () => {
     selectOwner();
-    F.notify('El portal de cuentas de clientes aún no tiene una vinculación segura con negocios. Por ahora solo se pueden crear cuentas de propietario.', 'error');
+    F.notify('Customer accounts cannot be securely linked to a business yet. For now, only owner accounts can be created.', 'error');
   });
   selectOwner();
 
@@ -43,14 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const phone = document.getElementById('phone').value.trim();
     const password = passwordInput.value;
 
-    if (!fullName || !storeName || !phone) return F.notify('Completa nombre, negocio y teléfono.');
-    if (password.length < 8) return F.notify('La contraseña debe tener al menos 8 caracteres.');
-    if (password !== confirmInput.value) return F.notify('Las contraseñas no coinciden.');
+    if (!fullName || !storeName || !phone) return F.notify('Fill in your name, business and phone.');
+    if (password.length < 8) return F.notify('The password must be at least 8 characters long.');
+    if (password !== confirmInput.value) return F.notify('The passwords do not match.');
 
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
     const oldText = button.textContent;
-    button.textContent = 'Creando cuenta…';
+    button.textContent = 'Creating account…';
     try {
       const sb = F.client();
       const emailRedirect = new URL('owner-dashboard.html', window.location.href);
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       F.fail(error);
-      if (data?.user?.identities?.length === 0) throw new Error('Este correo ya está registrado. Inicia sesión.');
+      if (data?.user?.identities?.length === 0) throw new Error('This email is already registered. Please sign in.');
       if (data?.session) {
         const { error: profileError } = await sb.from('profiles').upsert({
           id: data.user.id, full_name: fullName, store_name: storeName, phone
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       form.reset();
-      F.notify('Cuenta creada. Confirma tu correo desde el mensaje de Supabase; después inicia sesión.', 'success');
+      F.notify('Account created. Confirm your email from the message we sent, then sign in.', 'success');
       setTimeout(() => location.replace('login.html'), 1800);
     } catch (error) {
       F.showError(error);

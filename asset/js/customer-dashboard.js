@@ -15,11 +15,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     const welcome = document.getElementById('welcomeHeading');
-    if (welcome) welcome.textContent = 'Portal de clientes no configurado';
+    if (welcome) welcome.textContent = 'Customer portal not set up';
     const cards = document.querySelectorAll('.financial-grid .financial-card .card-value');
     cards.forEach(el => { el.textContent = '—'; });
     const activity = document.querySelector('.recent-activity-section .activity-list');
-    if (activity) activity.innerHTML = '<div style="padding:24px;text-align:center">Tu cuenta de cliente todavía no está vinculada a un negocio. Solicita una invitación al propietario para consultar tus movimientos.</div>';
+    if (activity) activity.innerHTML = '<div style="padding:24px;text-align:center">Your customer account is not linked to a business yet. Ask the store owner for an invitation to see your activity.</div>';
     document.querySelectorAll('.nav-menu a').forEach(a => {
       if (/credit\\.html|products\\.html|clients\\.html|reports\\.html/.test(a.getAttribute('href') || '')) a.setAttribute('href', 'contacto.html');
     });

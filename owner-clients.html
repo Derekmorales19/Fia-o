@@ -12,44 +12,8 @@
     <div class="bg-shape-top"></div>
     <div class="bg-shape-bottom"></div>
 
-    <!-- Navbar corporativo original -->
-    <header class="navbar-container">
-        <div class="navbar-content">
-            <div class="nav-logo">FIA<span>'</span>O</div>
-            <nav class="nav-menu">
-               <a href="owner-dashboard.html" class="nav-link" data-en="Dashboard" data-es="Panel">Dashboard</a>
-                <a href="index.html" class="nav-link" data-en="Home" data-es="Inicio">Home</a>
-                <a href="owner-credits.html" class="nav-link" data-en="Credits" data-es="Créditos">Credits</a>
-                <a href="owner-clients.html" class="nav-link" data-en="Clients" data-es="Clientes">Clients</a>
-                <a href="owner-products.html" class="nav-link" data-en="Products" data-es="Productos">Products</a>
-                <a href="owner-reports.html" class="nav-link" data-en="Reports" data-es="Reportes">Reports</a>
-                <a href="contacto.html" class="nav-link" data-en="Support" data-es="Soporte">Support</a>
-
-            </nav>
-            <div class="nav-right-actions">
-                <button id="lang-btn" class="action-pill-btn">ES</button>
-                <button id="theme-btn" class="action-pill-btn">Theme</button>
-                
-                <div class="profile-menu-container">
-                    <div class="profile-avatar-btn" id="profileToggle">
-                        <span id="userInitials">BO</span>
-                    </div>
-                    <div class="profile-dropdown" id="profileDropdown">
-                        <a href="profile.html" class="dropdown-item">
-                            <i class="fa-regular fa-user"></i> <span data-en="My Profile" data-es="Mi Perfil">My Profile</span>
-                        </a>
-                        <a href="profile.html" class="dropdown-item">
-                            <i class="fa-solid fa-gear"></i> <span data-en="Settings" data-es="Ajustes">Settings</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="login.html" class="dropdown-item logout" id="logoutBtn">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i> <span data-en="Log Out" data-es="Cerrar Sesión">Log Out</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+    <div id="navbar"></div>
+    <script src="asset/js/navbar.js"></script>
 
     <main class="dashboard-main">
         <!-- Encabezado de la Sección -->
@@ -128,6 +92,9 @@
         <!-- Directorio de Clientes (Grid Cards) -->
         <div class="clients-grid-container" id="clientsGridContainer"></div>
     </main>
+
+    <div id="footer"></div>
+    <script src="asset/js/footer.js"></script>
 
     <!-- MODAL: Add / Edit Client -->
     <div class="modal-backdrop" id="clientModal">

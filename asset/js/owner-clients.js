@@ -36,17 +36,17 @@
       });
       rows.sort((a, b) => sort === 'debt-desc' ? b.currentDebt - a.currentDebt : sort === 'debt-asc' ? a.currentDebt - b.currentDebt : a.name.localeCompare(b.name, 'es'));
       if (!rows.length) {
-        clientsGrid.innerHTML = '<div class="empty-state">No hay clientes que coincidan con los filtros. Agrega un cliente o cambia la búsqueda.</div>';
+        clientsGrid.innerHTML = '<div class="empty-state">No clients match the filters. Add a client or change your search.</div>';
         return;
       }
       clientsGrid.innerHTML = rows.map(c => {
         const limit = c.creditLimit > 0 ? c.creditLimit : 0;
         const usage = limit ? Math.min(100, c.currentDebt / limit * 100) : 0;
         return `<article class="client-card" data-client-card="${A.esc(c.id)}">
-          <div class="client-card-header"><div><h3>${A.esc(c.name)}</h3><small>${A.esc(c.phone || 'Sin teléfono')} · ${A.esc(c.email || 'Sin correo')}</small></div><span class="status-badge ${c.overdue > 0 ? 'status-overdue' : c.currentDebt > 0 ? 'status-pending' : 'status-paid'}">${c.overdue > 0 ? 'Vencido' : c.currentDebt > 0 ? 'Con saldo' : 'Al día'}</span></div>
-          <div class="client-card-stats"><div><small>Saldo pendiente</small><strong>${A.money(c.currentDebt)}</strong></div><div><small>Límite</small><strong>${limit ? A.money(limit) : 'Sin límite'}</strong></div></div>
+          <div class="client-card-header"><div><h3>${A.esc(c.name)}</h3><small>${A.esc(c.phone || 'No phone')} · ${A.esc(c.email || 'No email')}</small></div><span class="status-badge ${c.overdue > 0 ? 'status-overdue' : c.currentDebt > 0 ? 'status-pending' : 'status-paid'}">${c.overdue > 0 ? 'Overdue' : c.currentDebt > 0 ? 'Has balance' : 'Up to date'}</span></div>
+          <div class="client-card-stats"><div><small>Outstanding balance</small><strong>${A.money(c.currentDebt)}</strong></div><div><small>Limit</small><strong>${limit ? A.money(limit) : 'No limit'}</strong></div></div>
           ${limit ? `<div class="progress-bar"><span style="width:${usage.toFixed(1)}%"></span></div>` : ''}
-          <div class="client-card-actions"><button class="table-action-btn" data-action="details" data-id="${A.esc(c.id)}">Ver historial</button><button class="table-action-btn" data-action="edit" data-id="${A.esc(c.id)}">Editar</button><button class="table-action-btn" data-action="remind" data-id="${A.esc(c.id)}">Recordar</button><button class="table-action-btn" data-action="archive" data-id="${A.esc(c.id)}">Archivar</button></div>
+          <div class="client-card-actions"><button class="table-action-btn" data-action="details" data-id="${A.esc(c.id)}">View history</button><button class="table-action-btn" data-action="edit" data-id="${A.esc(c.id)}">Edit</button><button class="table-action-btn" data-action="remind" data-id="${A.esc(c.id)}">Remind</button><button class="table-action-btn" data-action="archive" data-id="${A.esc(c.id)}">Archive</button></div>
         </article>`;
       }).join('');
     }
@@ -60,43 +60,43 @@
       $('clientLimit').value = client?.creditLimit ?? '';
       $('clientAutoBlock').checked = client?.auto_block !== false;
       $('clientNotes').value = client?.notes || '';
-      setText('clientModalTitle', client ? 'Editar cliente' : 'Agregar cliente');
+      setText('clientModalTitle', client ? 'Edit client' : 'Add client');
       A.openModal('clientModal');
     }
     function details(c) {
       const history = c.credits.slice().sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
       const paymentRows = (ledger.payments || []).filter(p => p.client_id === c.id).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
-      $('clientDetailsContent').innerHTML = `<h2>${A.esc(c.name)}</h2><p>${A.esc(c.phone || 'Sin teléfono')} · ${A.esc(c.email || 'Sin correo')}</p>
-        <div class="client-detail-summary"><strong>Deuda actual: ${A.money(c.currentDebt)}</strong><span>Vencido: ${A.money(c.overdue)}</span><span>Límite: ${c.creditLimit ? A.money(c.creditLimit) : 'Sin límite'}</span></div>
-        <h3>Fiados</h3><div class="table-responsive"><table class="fiao-table"><thead><tr><th>Fecha</th><th>Detalle</th><th>Total</th><th>Abonado</th><th>Saldo</th><th>Estado</th></tr></thead><tbody>${history.length ? history.map(e => `<tr><td>${A.dateLabel(e.created_at)}</td><td>${A.esc(e.description || 'Fiado')}</td><td>${A.money(e.amount)}</td><td>${A.money(e.paidAmount)}</td><td>${A.money(e.balance)}</td><td>${A.esc(e.status)}</td></tr>`).join('') : '<tr><td colspan="6">Sin fiados registrados.</td></tr>'}</tbody></table></div>
-        <h3>Pagos</h3><div class="table-responsive"><table class="fiao-table"><thead><tr><th>Fecha</th><th>Detalle</th><th>Monto</th></tr></thead><tbody>${paymentRows.length ? paymentRows.map(p => `<tr><td>${A.dateLabel(p.created_at)}</td><td>${A.esc(p.description || 'Pago')}</td><td>${A.money(p.amount)}</td></tr>`).join('') : '<tr><td colspan="3">Sin pagos registrados.</td></tr>'}</tbody></table></div>`;
+      $('clientDetailsContent').innerHTML = `<h2>${A.esc(c.name)}</h2><p>${A.esc(c.phone || 'No phone')} · ${A.esc(c.email || 'No email')}</p>
+        <div class="client-detail-summary"><strong>Current debt: ${A.money(c.currentDebt)}</strong><span>Overdue: ${A.money(c.overdue)}</span><span>Limit: ${c.creditLimit ? A.money(c.creditLimit) : 'Sin límite'}</span></div>
+        <h3>Credits</h3><div class="table-responsive"><table class="fiao-table"><thead><tr><th>Date</th><th>Detail</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>${history.length ? history.map(e => `<tr><td>${A.dateLabel(e.created_at)}</td><td>${A.esc(e.description || 'Credit')}</td><td>${A.money(e.amount)}</td><td>${A.money(e.paidAmount)}</td><td>${A.money(e.balance)}</td><td>${A.esc(e.status)}</td></tr>`).join('') : '<tr><td colspan="6">No credits recorded.</td></tr>'}</tbody></table></div>
+        <h3>Payments</h3><div class="table-responsive"><table class="fiao-table"><thead><tr><th>Date</th><th>Detail</th><th>Amount</th></tr></thead><tbody>${paymentRows.length ? paymentRows.map(p => `<tr><td>${A.dateLabel(p.created_at)}</td><td>${A.esc(p.description || 'Payment')}</td><td>${A.money(p.amount)}</td></tr>`).join('') : '<tr><td colspan="3">No payments recorded.</td></tr>'}</tbody></table></div>`;
       A.openModal('clientDetailsModal');
     }
     function reminder(c) {
       selectedReminder = c;
       reminderChannel = 'whatsapp';
-      const body = `Hola ${c.name}, te recordamos que tienes un saldo pendiente de ${A.money(c.currentDebt)} en ${ctx.profile.store_name || 'nuestro negocio'}. Gracias.`;
+      const body = `Hi ${c.name}, this is a reminder that you have an outstanding balance of ${A.money(c.currentDebt)} at ${ctx.profile.store_name || 'our store'}. Thank you.`;
       $('reminderMessageText').value = body;
-      $('reminderContactInfo').textContent = `WhatsApp: ${c.phone || 'No registrado'} · Email: ${c.email || 'No registrado'}`;
+      $('reminderContactInfo').textContent = `WhatsApp: ${c.phone || 'Not registered'} · Email: ${c.email || 'No registrado'}`;
       $('channelWhatsAppBtn')?.classList.add('active'); $('channelEmailBtn')?.classList.remove('active');
       A.openModal('reminderModal');
     }
     async function saveReminder() {
       if (!selectedReminder) return;
       const msg = value('reminderMessageText');
-      if (!msg) throw new Error('Escribe el mensaje del recordatorio.');
+      if (!msg) throw new Error('Write the reminder message.');
       const channel = reminderChannel;
       const dest = channel === 'whatsapp' ? String(selectedReminder.phone || '').replace(/\D/g, '') : selectedReminder.email;
-      if (!dest) throw new Error(channel === 'whatsapp' ? 'El cliente no tiene teléfono registrado.' : 'El cliente no tiene correo registrado.');
+      if (!dest) throw new Error(channel === 'whatsapp' ? 'This client has no phone on file.' : 'This client has no email on file.');
       const popup = window.open('about:blank', '_blank');
       try {
         const { error } = await ctx.sb.from('reminders').insert({ client_id: selectedReminder.id, channel, message: msg });
         A.fail(error);
         A.closeModal('reminderModal');
-        const url = channel === 'whatsapp' ? `https://wa.me/${dest}?text=${encodeURIComponent(msg)}` : `mailto:${encodeURIComponent(selectedReminder.email)}?subject=${encodeURIComponent('Recordatorio de pago')}&body=${encodeURIComponent(msg)}`;
+        const url = channel === 'whatsapp' ? `https://wa.me/${dest}?text=${encodeURIComponent(msg)}` : `mailto:${encodeURIComponent(selectedReminder.email)}?subject=${encodeURIComponent('Payment reminder')}&body=${encodeURIComponent(msg)}`;
         if (popup) { popup.opener = null; popup.location.href = url; }
         else window.location.assign(url);
-        A.notify('Recordatorio registrado. Se abrió tu aplicación para enviarlo.', 'success');
+        A.notify('Reminder logged. Your app was opened to send it.', 'success');
       } catch (error) {
         popup?.close();
         throw error;
@@ -120,9 +120,9 @@
           if (b.dataset.action === 'edit') openEdit(c);
           if (b.dataset.action === 'remind') reminder(c);
           if (b.dataset.action === 'archive') {
-            if (!confirm(`¿Archivar a ${c.name}? El historial financiero se conservará.`)) return;
+            if (!confirm(`Archive ${c.name}? Their financial history will be kept.`)) return;
             const { error } = await ctx.sb.from('clients').update({ archived: true }).eq('id', c.id);
-            A.fail(error); await refresh(); A.notify('Cliente archivado; el historial se conservó.', 'success');
+            A.fail(error); await refresh(); A.notify('Client archived; history was kept.', 'success');
           }
         } catch (err) { A.showError(err); }
       });
@@ -133,11 +133,11 @@
         try {
           const id = value('editClientId');
           const payload = A.clientPayload({ name:value('clientName'), phone:value('clientPhone'), email:value('clientEmail'), notes:value('clientNotes'), credit_limit:value('clientLimit'), auto_block:$('clientAutoBlock').checked });
-          if (!payload.name || !payload.phone) throw new Error('Nombre y teléfono son obligatorios.');
+          if (!payload.name || !payload.phone) throw new Error('Name and phone are required.');
           const query = id ? ctx.sb.from('clients').update(payload).eq('id', id) : ctx.sb.from('clients').upsert({ ...payload, id: pendingNewClientId || (pendingNewClientId = A.uid()) }, { onConflict: 'id' });
           const { error } = await query; A.fail(error);
           pendingNewClientId = null;
-          A.closeModal('clientModal'); await refresh(); A.notify(id ? 'Cliente actualizado.' : 'Cliente creado.', 'success');
+          A.closeModal('clientModal'); await refresh(); A.notify(id ? 'Client updated.' : 'Client created.', 'success');
         } catch (err) { A.showError(err); } finally { btn.disabled = false; }
       });
       $('channelWhatsAppBtn')?.addEventListener('click', () => { reminderChannel='whatsapp'; $('channelWhatsAppBtn').classList.add('active'); $('channelEmailBtn').classList.remove('active'); });
