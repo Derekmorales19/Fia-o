@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Wallet, Package, Users, BarChart3, Mail, TrendingUp, Banknote, AlertTriangle, ArrowRight } from "lucide-react";
+import { Wallet2 as Wallet, BoxSeam as Package, People as Users, BarChartLine as BarChart3, Envelope as Mail, GraphUpArrow as TrendingUp, CashStack as Banknote, ExclamationTriangle as AlertTriangle, ArrowRight } from "react-bootstrap-icons";
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchDashboard } from "@/api/dashboardApi";
 import { money, summarize, rankDebtors, relativeDay, todayPanama, firstName } from "@/lib/credit";

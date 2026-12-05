@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Download } from "lucide-react";
+import { Download } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { checkForUpdate, downloadUpdate } from "@/native/updates";
 import { useUpdateState } from "@/native/SyncStatus";

@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, AlertTriangle } from "lucide-react";
+import { Clock, ExclamationTriangle as AlertTriangle } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Pequeña etiqueta para registros que todavía no están en la nube. No muestra nada si ya están sincronizados.

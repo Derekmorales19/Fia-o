@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { TrendingUp, Banknote, Users, AlertTriangle, FileText, FileSpreadsheet, ChevronLeft, ChevronRight } from "lucide-react";
+import { GraphUpArrow as TrendingUp, CashStack as Banknote, People as Users, ExclamationTriangle as AlertTriangle, FileText, FileEarmarkSpreadsheet as FileSpreadsheet, ChevronLeft, ChevronRight } from "react-bootstrap-icons";
 import { fetchLedger } from "@/api/creditApi";
 import { money, todayPanama, shortYmd } from "@/lib/credit";
 import { PRESETS, presetRange, buildReport, filterLabel, paginate, pageWindow, reportTables } from "@/lib/reports";

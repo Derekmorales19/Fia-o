@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Wallet, Users, Package, LayoutGrid } from "lucide-react";
+import { House as Home, Wallet2 as Wallet, People as Users, BoxSeam as Package, Grid3x3Gap as LayoutGrid } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const TABS = [
@@ -29,7 +29,7 @@ export default function BottomDock({ moreOpen, onMore }) {
             aria-label={t(label)}
             className={`fiao-tab ${active ? "is-active" : ""}`}
           >
-            <Icon className="w-[22px] h-[22px] flex-shrink-0" strokeWidth={active ? 2.5 : 2} />
+            <Icon className="w-[22px] h-[22px] flex-shrink-0" />
             <span className="fiao-tab-label">{t(label)}</span>
           </Link>
         );
@@ -42,7 +42,7 @@ export default function BottomDock({ moreOpen, onMore }) {
         aria-expanded={moreOpen}
         className={`fiao-tab ${moreActive ? "is-active" : ""}`}
       >
-        <LayoutGrid className="w-[22px] h-[22px] flex-shrink-0" strokeWidth={moreActive ? 2.5 : 2} />
+        <LayoutGrid className="w-[22px] h-[22px] flex-shrink-0" />
         <span className="fiao-tab-label">{t("More")}</span>
       </button>
     </nav>

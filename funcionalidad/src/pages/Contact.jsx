@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Plus } from "lucide-react";
+import { Plus } from "react-bootstrap-icons";
 import { useAuth } from "@/contexts/AuthContext";
 import { sendContactMessage } from "@/api/contactApi";
 import { validateContact, CONTACT_LIMITS } from "@/lib/contact";

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BarChart3, Mail, UserCircle, Globe, Moon, Sun, Compass, ChevronRight, RefreshCw } from "lucide-react";
+import { BarChartLine as BarChart3, Envelope as Mail, PersonCircle as UserCircle, Globe, Moon, Sun, Compass, ChevronRight, ArrowClockwise as RefreshCw } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTour } from "@/tour/TourProvider";

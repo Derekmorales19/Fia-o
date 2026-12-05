@@ -2,14 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTour } from "@/tour/TourProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getTourUi } from "@/tour/tourTranslations";
-
-const HelpIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-    <path d="M12 17h.01" />
-  </svg>
-);
+import { QuestionCircle } from "react-bootstrap-icons";
 
 // El botón "?" de la barra superior (escritorio): abre un pequeño menú con las dos opciones de tutorial.
 export function TourButton() {
@@ -50,7 +43,7 @@ export function TourButton() {
         aria-expanded={pageTourAvailable ? open : undefined}
         className="w-8 h-8 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition"
       >
-        <HelpIcon />
+        <QuestionCircle size={18} aria-hidden="true" />
       </button>
 
       {open && (
@@ -89,11 +82,11 @@ export function TourMobileItems({ onDone }) {
     <>
       {pageTourAvailable && (
         <button type="button" onClick={() => go("page")} className={cls}>
-          <HelpIcon /> {ui.pageTour}
+          <QuestionCircle size={18} aria-hidden="true" /> {ui.pageTour}
         </button>
       )}
       <button type="button" onClick={() => go("all")} className={cls}>
-        <HelpIcon /> {ui.fullTour}
+        <QuestionCircle size={18} aria-hidden="true" /> {ui.fullTour}
       </button>
     </>
   );

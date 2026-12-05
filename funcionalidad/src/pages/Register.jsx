@@ -4,7 +4,7 @@ import { base44 } from "@/api/authClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UserPlus, Mail, Lock, Loader2 } from "lucide-react";
+import { PersonPlus as UserPlus, Envelope as Mail, Lock, ArrowRepeat as Loader2 } from "react-bootstrap-icons";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import OAuthOptions from "@/components/OAuthOptions";

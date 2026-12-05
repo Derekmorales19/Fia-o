@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { base44 } from "@/api/authClient";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Lock, Loader2, AlertTriangle } from "lucide-react";
+import { Lock, ArrowRepeat as Loader2, ExclamationTriangle as AlertTriangle } from "react-bootstrap-icons";
 import AuthLayout from "@/components/AuthLayout";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { withBase } from "@/lib/withBase";

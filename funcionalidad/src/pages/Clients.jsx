@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Search, Send, Plus, X } from "lucide-react";
+import { Search, Send, Plus, XLg as X } from "react-bootstrap-icons";
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchClients, addClient, editClient, archiveClient, logReminder } from "@/api/clientsApi";
 import { money, initials, validatePhone, waLink, reminderText, parseLimit } from "@/lib/credit";

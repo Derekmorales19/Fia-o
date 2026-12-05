@@ -10,6 +10,7 @@ import {
 } from "@/tour/tour";
 import { getTourUi, localizeTourStep } from "@/tour/tourTranslations";
 import { IS_NATIVE } from "@/native/useIsNative";
+import { ArrowLeft, ArrowRight, Lightbulb, XLg } from "react-bootstrap-icons";
 
 const PAD = 8; // espacio entre el elemento y el borde amarillo
 const CARD_WIDTH = 380; // ancho de la tarjeta (el mismo flotando o pegada abajo)
@@ -63,38 +64,6 @@ function usePrefersReducedMotion() {
   }, []);
   return reduced;
 }
-
-// ------------------------------------------------------------------ íconos
-const Icon = ({ children, size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {children}
-  </svg>
-);
-const ArrowRight = () => (
-  <Icon size={15}>
-    <path d="M5 12h14" />
-    <path d="m13 6 6 6-6 6" />
-  </Icon>
-);
-const ArrowLeft = () => (
-  <Icon size={15}>
-    <path d="M19 12H5" />
-    <path d="m11 18-6-6 6-6" />
-  </Icon>
-);
-const Close = () => (
-  <Icon size={16}>
-    <path d="M18 6 6 18" />
-    <path d="m6 6 12 12" />
-  </Icon>
-);
-const Bulb = () => (
-  <Icon size={15}>
-    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-    <path d="M9 18h6" />
-    <path d="M10 22h4" />
-  </Icon>
-);
 
 const CSS = `
 @keyframes fiaoTourIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -461,7 +430,7 @@ export default function TourOverlay({ step, index, total, pathname, language = "
           </span>
           <button type="button" onClick={onClose} aria-label={ui.closeTour} className="fiao-tour-btn"
             style={{ marginLeft: "auto", background: "transparent", border: "none", color: "var(--text-muted, #6B6357)", width: 30, height: 30, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 0 }}>
-            <Close />
+            <XLg size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -485,7 +454,7 @@ export default function TourOverlay({ step, index, total, pathname, language = "
 
         {content.tip && (
           <div style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 12, padding: "10px 12px", borderRadius: 12, background: "var(--warn-bg, #FEF3C7)", color: "var(--warn-text, #92400E)", fontSize: 12.5, lineHeight: 1.5 }} data-tour-tip="">
-            <span style={{ marginTop: 1, flexShrink: 0 }}><Bulb /></span>
+            <span style={{ marginTop: 1, flexShrink: 0 }}><Lightbulb size={15} aria-hidden="true" /></span>
             <span>{content.tip}</span>
           </div>
         )}
@@ -506,7 +475,7 @@ export default function TourOverlay({ step, index, total, pathname, language = "
 
           {index > 0 && (
             <button type="button" onClick={onBack} className="fiao-tour-btn" style={{ ...btn, background: "var(--surface, #FFFBEB)", color: "var(--text, #2D2926)", border: "1px solid var(--border-cream, #F0E6C5)" }}>
-              <ArrowLeft /> {ui.back}
+              <ArrowLeft size={15} aria-hidden="true" /> {ui.back}
             </button>
           )}
           <button
@@ -517,7 +486,7 @@ export default function TourOverlay({ step, index, total, pathname, language = "
             data-tour-primary=""
             style={{ ...btn, background: isLast ? "#F9D103" : "#B91C1C", color: isLast ? "#2D2926" : "#fff" }}
           >
-            {isIntro ? ui.startTour : isLast ? ui.finish : ui.next} {!isLast && <ArrowRight />}
+            {isIntro ? ui.startTour : isLast ? ui.finish : ui.next} {!isLast && <ArrowRight size={15} aria-hidden="true" />}
           </button>
         </div>
       </div>

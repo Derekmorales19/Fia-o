@@ -1,7 +1,7 @@
 import * as React from "react";
 import * as ToastPrimitives from "@radix-ui/react-toast";
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
+import { XLg as X } from "react-bootstrap-icons";
 import { cn } from "@/lib/utils";
 
 const ToastProvider = ToastPrimitives.Provider;

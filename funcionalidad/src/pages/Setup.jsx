@@ -6,7 +6,7 @@ import { fetchSettings, LEDGER_KEYS } from "@/api/creditApi";
 import { completeSetup } from "@/api/setupApi";
 import { userToForm, settingsToForm, validateSetup, isProfileComplete, setupReturnPath, DEFAULT_RULES_FORM } from "@/lib/settings";
 import { money, parseAmount } from "@/lib/credit";
-import { User, Store, Phone, Mail, MapPin, Wallet, Clock, ArrowRight } from "lucide-react";
+import { Person as User, Shop as Store, Telephone as Phone, Envelope as Mail, GeoAlt as MapPin, Wallet2 as Wallet, Clock, ArrowRight } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { withBase } from "@/lib/withBase";
 // Pantalla que aparece después de iniciar sesión cuando todavía falta información del negocio.

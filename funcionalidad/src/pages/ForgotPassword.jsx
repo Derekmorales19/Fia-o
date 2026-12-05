@@ -4,7 +4,7 @@ import { base44 } from "@/api/authClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, ArrowLeft, Loader2 } from "lucide-react";
+import { Envelope as Mail, ArrowLeft, ArrowRepeat as Loader2 } from "react-bootstrap-icons";
 import AuthLayout from "@/components/AuthLayout";
 import { useLanguage } from "@/contexts/LanguageContext";
 

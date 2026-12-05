@@ -1,5 +1,5 @@
 import React from "react";
-import { Loader2 } from "lucide-react";
+import { ArrowRepeat as Loader2 } from "react-bootstrap-icons";
 import GoogleIcon from "@/components/GoogleIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 

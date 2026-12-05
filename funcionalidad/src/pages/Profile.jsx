@@ -9,7 +9,7 @@ import { base44 } from "@/api/authClient";
 import { fetchSettings, saveSettings, LEDGER_KEYS } from "@/api/creditApi";
 import { userToForm, validateProfile, settingsToForm, validateSettings, isDirty } from "@/lib/settings";
 import { money, parseAmount } from "@/lib/credit";
-import { User, Store, Mail, Phone, MapPin, LogOut, Save, Shield, Globe, Wallet, Clock, Bell, Compass } from "lucide-react";
+import { Person as User, Shop as Store, Envelope as Mail, Telephone as Phone, GeoAlt as MapPin, BoxArrowRight as LogOut, Floppy as Save, ShieldCheck as Shield, Globe, Wallet2 as Wallet, Clock, Bell, Compass } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const card = { backgroundColor: "var(--surface)" };

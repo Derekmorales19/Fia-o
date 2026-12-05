@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Moon, Sun } from "lucide-react";
+import { ArrowLeft, CheckCircle as CheckCircle2, Moon, Sun } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withBase } from "@/lib/withBase";

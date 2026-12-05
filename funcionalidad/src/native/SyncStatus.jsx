@@ -1,5 +1,5 @@
 import React, { useSyncExternalStore } from "react";
-import { WifiOff, RefreshCw, AlertTriangle, Download, CheckCircle2, X } from "lucide-react";
+import { WifiOff, ArrowClockwise as RefreshCw, ExclamationTriangle as AlertTriangle, Download, CheckCircle as CheckCircle2, XLg as X } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSyncState } from "@/offline/useSyncState";
 import { getEngine, syncNow } from "@/offline";

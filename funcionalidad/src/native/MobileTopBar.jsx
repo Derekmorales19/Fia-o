@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { UserCircle } from "lucide-react";
+import { PersonCircle as UserCircle } from "react-bootstrap-icons";
 import { useLanguage } from "@/contexts/LanguageContext";
 import NotificationBell from "@/components/NotificationBell";
 import { SyncPill } from "@/native/SyncStatus";

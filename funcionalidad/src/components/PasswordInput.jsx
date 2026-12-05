@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeSlash as EyeOff } from "react-bootstrap-icons";
 import { Input } from "@/components/ui/input";
 import { IS_NATIVE } from "@/native/useIsNative";
 

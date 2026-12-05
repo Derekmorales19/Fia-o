@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { TrendingUp, Banknote, AlertTriangle, ArrowRight, ShoppingCart, Users } from "lucide-react";
+import { GraphUpArrow as TrendingUp, CashStack as Banknote, ExclamationTriangle as AlertTriangle, ArrowRight, Cart3 as ShoppingCart, People as Users } from "react-bootstrap-icons";
 import { money, initials, relativeDay } from "@/lib/credit";
 import { useLanguage } from "@/contexts/LanguageContext";
 

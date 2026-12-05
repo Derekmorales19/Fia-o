@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Bell } from "lucide-react";
+import { Bell } from "react-bootstrap-icons";
 import { fetchDashboard } from "@/api/dashboardApi";
 import { buildAlerts, badgeText } from "@/lib/alerts";
 import { useLanguage } from "@/contexts/LanguageContext";

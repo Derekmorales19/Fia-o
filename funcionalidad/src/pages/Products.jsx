@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Search, Pencil, Trash2, Plus, Bell, Package, Minus, X } from "lucide-react";
+import { Search, Pencil, Trash as Trash2, Plus, Bell, BoxSeam as Package, Dash as Minus, XLg as X } from "react-bootstrap-icons";
 import { fetchProducts, addProduct, editProduct, archiveProduct, registerFiadoSale, PRODUCT_KEYS } from "@/api/productsApi";
 import { fetchLedger, LEDGER_KEYS } from "@/api/creditApi";
 import { newId } from "@/offline";

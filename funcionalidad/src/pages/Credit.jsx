@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ChevronDown, ShoppingCart, Banknote, TrendingUp, Users, AlertTriangle } from "lucide-react";
+import { ChevronDown, Cart3 as ShoppingCart, CashStack as Banknote, GraphUpArrow as TrendingUp, People as Users, ExclamationTriangle as AlertTriangle } from "react-bootstrap-icons";
 import { fetchLedger, addFiado, addPayment, saveAutoBlock, LEDGER_KEYS } from "@/api/creditApi";
 import {
   money,
