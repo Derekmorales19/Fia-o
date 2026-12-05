@@ -2,7 +2,7 @@ import React from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageNotFound from './pages/PageNotFound';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -49,6 +49,34 @@ const RedirectToLogin = ({ go }) => {
   React.useEffect(() => { go(); }, [go]);
   return null;
 };
+
+function PageTitle() {
+  const { pathname } = useLocation();
+  const { t } = useLanguage();
+
+  const titles = {
+    '/': t('nav.home'),
+    '/setup': t('pages.settings'),
+    '/dashboard': t('pages.dashboard'),
+    '/profile': t('pages.profile'),
+    '/credit': t('pages.credit'),
+    '/products': t('pages.products'),
+    '/clients': t('pages.clients'),
+    '/reports': t('pages.reports'),
+    '/contact': t('nav.contact'),
+    '/login': t('nav.login'),
+    '/register': t('auth.register'),
+    '/forgot-password': t('Forgot password?'),
+    '/reset-password': t('Reset password'),
+  };
+  const pageTitle = titles[pathname] || t('Page Not Found');
+
+  React.useEffect(() => {
+    document.title = `Fia'o - ${pageTitle}`;
+  }, [pageTitle]);
+
+  return null;
+}
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -103,6 +131,7 @@ function App() {
             <Router basename={import.meta.env.BASE_URL}>
               <TourProvider>
                 <ScrollToTop />
+                <PageTitle />
                 <AuthenticatedApp />
                 {IS_NATIVE && <MobileShell />}
               </TourProvider>
